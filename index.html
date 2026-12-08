@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pioneer Pure Market</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f4; color: #333; }
+        header { background-color: #2e7d32; color: white; padding: 15px 20px; text-align: center; }
+        nav { display: flex; justify-content: center; gap: 15px; background: #1b5e20; padding: 10px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+        .categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .cat-btn { background: #fff; border: 1px solid #2e7d32; color: #2e7d32; padding: 8px 15px; border-radius: 20px; cursor: pointer; }
+        .cat-btn.active { background: #2e7d32; color: white; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .card h3 { margin: 10px 0 5px; }
+        .price { color: #2e7d32; font-weight: bold; font-size: 1.1em; }
+        .buy-btn { background: #ff9800; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
+        .seller-box { background: white; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        input, select { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pioneer Pure Market</h1>
+    <p>शुद्ध हर्बल, ऑर्गेनिक, जनरल और इलेक्ट्रॉनिक स्टोर</p>
+</header>
+
+<nav>
+    <a href="#shop">स्टोर</a>
+    <a href="#sell">प्रोडक्ट बेचें</a>
+    <a href="#track">ऑर्डर ट्रैक करें</a>
+</nav>
+
+<div class="container" id="shop">
+    <h2>कैटेगरी चुनें</h2>
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterProducts('all')">सभी</button>
+        <button class="cat-btn" onclick="filterProducts('herbal')">हर्बल</button>
+        <button class="cat-btn" onclick="filterProducts('organic')">ऑर्गेनिक</button>
+        <button class="cat-btn" onclick="filterProducts('general')">जनरल आइटम</button>
+        <button class="cat-btn" onclick="filterProducts('electronics')">इलेक्ट्रॉनिक</button>
+    </div>
+
+    <div class="products" id="productList">
+        <div class="card" data-cat="herbal">
+            <h3>शुद्ध पहाड़ी शहद</h3>
+            <p>कैटेगरी: हर्बल</p>
+            <p class="price">₹450</p>
+            <button class="buy-btn" onclick="orderItem('शुद्ध पहाड़ी शहद')">ऑर्डर करें</button>
+        </div>
+        <div class="card" data-cat="organic">
+            <h3>ऑर्गेनिक हल्दी पाउडर</h3>
+            <p>कैटेगरी: ऑर्गेनिक</p>
+            <p class="price">₹180</p>
+            <button class="buy-btn" onclick="orderItem('ऑर्गेनिक हल्दी पाउडर')">ऑर्डर करें</button>
+        </div>
+        <div class="card" data-cat="general">
+            <h3>देसी घी (1 लीटर)</h3>
+            <p>कैटेगरी: जनरल आइटम</p>
+            <p class="price">₹650</p>
+            <button class="buy-btn" onclick="orderItem('देसी घी')">ऑर्डर करें</button>
+        </div>
+        <div class="card" data-cat="electronics">
+            <h3>सोलर टॉर्च लाइट</h3>
+            <p>कैटेगरी: इलेक्ट्रॉनिक</p>
+            <p class="price">₹550</p>
+            <button class="buy-btn" onclick="orderItem('सोलर टॉर्च लाइट')">ऑर्डर करें</button>
+        </div>
+    </div>
+
+    <div class="seller-box" id="sell">
+        <h2>विक्रेता पैनल (नया प्रोडक्ट जोड़ें)</h2>
+        <input type="text" id="pName" placeholder="प्रोडक्ट का नाम">
+        <select id="pCat">
+            <option value="herbal">हर्बल</option>
+            <option value="organic">ऑर्गेनिक</option>
+            <option value="general">जनरल आइटम</option>
+            <option value="electronics">इलेक्ट्रॉनिक</option>
+        </select>
+        <input type="number" id="pPrice" placeholder="कीमत (₹)">
+        <button class="buy-btn" style="background:#2e7d32;" onclick="addProduct()">लिस्ट करें</button>
+    </div>
+
+    <div class="seller-box" id="track">
+        <h2>ऑर्डर ट्रैकिंग</h2>
+        <input type="text" id="orderId" placeholder="अपना ऑर्डर ID डालें (जैसे: PPM101)">
+        <button class="buy-btn" onclick="trackOrder()">स्टेटस देखें</button>
+        <p id="trackResult" style="font-weight:bold; color:#2e7d32;"></p>
+    </div>
+</div>
+
+<script>
+    function filterProducts(cat) {
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+        });
+    }
+
+    function orderItem(name) {
+        let id = "PPM" + Math.floor(100 + Math.random() * 900);
+        alert(name + " का ऑर्डर सफल रहा! आपका ऑर्डर ID: " + id + " है।");
+    }
+
+    function addProduct() {
+        let name = document.getElementById('pName').value;
+        let cat = document.getElementById('pCat').value;
+        let price = document.getElementById('pPrice').value;
+        if(!name || !price) return alert("कृपया सभी जानकारी भरें");
+        
+        let list = document.getElementById('productList');
+        list.innerHTML += `<div class="card" data-cat="${cat}">
+            <h3>${name}</h3>
+            <p>कैटेगरी: ${cat}</p>
+            <p class="price">₹${price}</p>
+            <button class="buy-btn" onclick="orderItem('${name}')">ऑर्डर करें</button>
+        </div>`;
+        alert("प्रोडक्ट सफलतापूर्वक जोड़ दिया गया!");
+    }
+
+    function trackOrder() {
+        let id = document.getElementById('orderId').value;
+        document.getElementById('trackResult').innerText = id ? "ऑर्डर " + id + ": पैक हो चुका है और जल्द ही डिलीवर होगा।" : "कृपया ऑर्डर ID डालें।";
+    }
+</script>
+
+</body>
+</html>
+
