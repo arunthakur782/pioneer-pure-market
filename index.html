@@ -9,9 +9,10 @@
     :root { --primary: #5b21b6; --secondary: #059669; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
-    #welcomeOverlay { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    #welcomeOverlay { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     #welcomeOverlay video { width: 100vw; height: 100vh; object-fit: cover; }
-    #skipBtn { position: absolute; bottom: 25px; right: 25px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; }
+    #soundHint { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.65); color: #fbbf24; border: 1px solid rgba(251,191,36,0.5); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; pointer-events: none; }
+    #skipBtn { position: absolute; bottom: 25px; right: 25px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; z-index: 10000; }
     header { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .brand h1 { font-size: 1.4rem; } .brand p { font-size: 0.8rem; opacity: 0.9; }
     .pi-btn { background: #fbbf24; color: #1e1b4b; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -38,8 +39,9 @@
 <body>
 
   <div id="welcomeOverlay">
+    <div id="soundHint">🔊 Tap anywhere for sound</div>
     <video id="introVideo" src="logo.mp4.mp4" autoplay muted playsinline></video>
-    <button id="skipBtn" onclick="hideIntro()">Skip ➔</button>
+    <button id="skipBtn" onclick="event.stopPropagation(); hideIntro();">Skip ➔</button>
   </div>
 
   <header>
@@ -105,9 +107,62 @@
 
   <script>
     const introVideo = document.getElementById('introVideo');
-    function hideIntro() { document.getElementById('welcomeOverlay').style.display = 'none'; }
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const soundHint = document.getElementById('soundHint');
+    let audioUnlocked = false;
+
+    function playFallbackChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.12 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function unlockWelcomeAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      if (soundHint) soundHint.style.display = 'none';
+      if (introVideo && welcomeOverlay.style.display !== 'none') {
+        introVideo.muted = false;
+        introVideo.volume = 1.0;
+        const playPromise = introVideo.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => playFallbackChime());
+        }
+      } else {
+        playFallbackChime();
+      }
+      document.removeEventListener('click', unlockWelcomeAudio);
+      document.removeEventListener('touchstart', unlockWelcomeAudio);
+    }
+
+    document.addEventListener('click', unlockWelcomeAudio);
+    document.addEventListener('touchstart', unlockWelcomeAudio);
+
+    function hideIntro() {
+      welcomeOverlay.style.display = 'none';
+      introVideo.pause();
+    }
     introVideo.onended = hideIntro;
-    introVideo.onerror = hideIntro;
+    introVideo.onerror = () => {
+      playFallbackChime();
+      hideIntro();
+    };
 
     let piUser = null;
     if (window.Pi) { Pi.init({ version: "2.0", sandbox: true }); }
@@ -198,8 +253,8 @@
     function openInfo(type) {
       const box = document.getElementById('modalContent');
       box.innerHTML = type === 'about'
-        ? `<h3>🌿 About PiPure Market</h3><p style="margin-top:10px;line-height:1.6;">PiPure Market एक Pi Network आधारित ई-कॉमर्स मार्केटप्लेस है जो शुद्ध हर्बल, ऑर्गेनिक, घरेलू और सोलर/इलेक्ट्रॉनिक उत्पादों को सीधे स्थानीय विक्रेताओं और Pioneers से जोड़ता है।</p>`
-        : `<h3>🔒 Privacy Policy</h3><p style="margin-top:10px;line-height:1.6;">हम केवल Pi SDK के माध्यम से आपका Pi यूज़रनेम और ऑर्डर विवरण सुरक्षित रखते हैं। आपका कोई भी व्यक्तिगत डेटा तीसरे पक्ष के साथ साझा नहीं किया जाता।</p>`;
+        ? `<h3>🌿 About PiPure Market</h3><p style="margin-top:10px;line-height:1.6;">PiPure Market (Pioneer Pure Market) is a decentralized Pi Network P2P marketplace connecting local farmers and artisans directly with Pioneers for pure herbal, organic, and solar products using seamless Pi (π) payments with 0% middleman commission.</p>`
+        : `<h3>🔒 Privacy Policy</h3><p style="margin-top:10px;line-height:1.6;">We strictly follow Pi Network Ecosystem privacy standards: we only authenticate your Pi Username via the official Pi SDK to process and track P2P orders, with zero third-party data sharing and full user data control.</p>`;
       document.getElementById('infoModal').style.display = 'flex';
     }
 
@@ -207,4 +262,3 @@
   </script>
 </body>
 </html>
-
