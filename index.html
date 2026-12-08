@@ -6,8 +6,9 @@
     <title>Pioneer Pure Market</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f4; color: #333; }
+        #welcomeScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000; z-index: 9999; display: flex; justify-content: center; align-items: center; }
+        .welcome-logo { width: 100vw; height: 100vh; object-fit: cover; }
         header { background-color: #2e7d32; color: white; padding: 15px 20px; text-align: center; }
-        .welcome-logo { max-width: 320px; width: 100%; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         nav { display: flex; justify-content: center; gap: 15px; background: #1b5e20; padding: 10px; }
         nav a { color: white; text-decoration: none; font-weight: bold; }
         .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
@@ -25,8 +26,11 @@
 </head>
 <body>
 
+<div id="welcomeScreen">
+    <video id="welcomeVideo" class="welcome-logo" src="logo.mp4.mp4" autoplay muted playsinline></video>
+</div>
+
 <header>
-    <video id="welcomeVideo" class="welcome-logo" src="logo.mp4.mp4" autoplay loop muted playsinline></video>
     <h1>Pioneer Pure Market</h1>
     <p>शुद्ध हर्बल, ऑर्गेनिक, जनरल और इलेक्ट्रॉनिक स्टोर</p>
 </header>
@@ -96,11 +100,24 @@
 </div>
 
 <script>
+    const welcomeVideo = document.getElementById('welcomeVideo');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+
+    function hideWelcomeScreen() {
+        if (welcomeScreen) {
+            welcomeScreen.style.display = 'none';
+        }
+    }
+
+    if (welcomeVideo) {
+        welcomeVideo.addEventListener('ended', hideWelcomeScreen);
+        welcomeVideo.addEventListener('error', hideWelcomeScreen);
+    }
+
     function unmuteWelcomeVideo() {
-        const video = document.getElementById('welcomeVideo');
-        if (video && video.muted) {
-            video.muted = false;
-            video.play();
+        if (welcomeVideo && welcomeVideo.muted) {
+            welcomeVideo.muted = false;
+            welcomeVideo.play();
         }
         document.removeEventListener('click', unmuteWelcomeVideo);
         document.removeEventListener('touchstart', unmuteWelcomeVideo);
