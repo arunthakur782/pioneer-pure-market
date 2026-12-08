@@ -1,165 +1,210 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pioneer Pure Market</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f4; color: #333; }
-        #welcomeScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000; z-index: 9999; display: flex; justify-content: center; align-items: center; }
-        .welcome-logo { width: 100vw; height: 100vh; object-fit: cover; }
-        header { background-color: #2e7d32; color: white; padding: 15px 20px; text-align: center; }
-        nav { display: flex; justify-content: center; gap: 15px; background: #1b5e20; padding: 10px; }
-        nav a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
-        .categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-        .cat-btn { background: #fff; border: 1px solid #2e7d32; color: #2e7d32; padding: 8px 15px; border-radius: 20px; cursor: pointer; }
-        .cat-btn.active { background: #2e7d32; color: white; }
-        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
-        .card h3 { margin: 10px 0 5px; }
-        .price { color: #2e7d32; font-weight: bold; font-size: 1.1em; }
-        .buy-btn { background: #ff9800; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
-        .seller-box { background: white; padding: 20px; border-radius: 8px; margin-top: 30px; }
-        input, select { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiPure Market — Shuddh • Organic • Herbal</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    :root { --primary: #5b21b6; --secondary: #059669; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    #welcomeOverlay { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    #welcomeOverlay video { width: 100vw; height: 100vh; object-fit: cover; }
+    #skipBtn { position: absolute; bottom: 25px; right: 25px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; }
+    header { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand h1 { font-size: 1.4rem; } .brand p { font-size: 0.8rem; opacity: 0.9; }
+    .pi-btn { background: #fbbf24; color: #1e1b4b; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .controls { padding: 14px; max-width: 1100px; margin: auto; }
+    #searchInput { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 1rem; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .cat-btn { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .cat-btn.active { background: var(--primary); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 14px; max-width: 1100px; margin: auto; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #ecfdf5; color: var(--secondary); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; font-weight: 600; margin-bottom: 6px; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: 8px 0; }
+    .order-btn { background: var(--secondary); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
+    .section { display: none; max-width: 800px; margin: 16px auto; background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .section.active { display: block; }
+    input, select { width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
+    nav.bottom-nav button { background: none; border: none; font-weight: 600; color: #475569; cursor: pointer; font-size: 0.85rem; }
+    nav.bottom-nav button.active { color: var(--primary); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 500; padding: 16px; }
+    .modal-box { background: #fff; padding: 22px; border-radius: 14px; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; }
+  </style>
 </head>
 <body>
 
-<div id="welcomeScreen">
-    <video id="welcomeVideo" class="welcome-logo" src="logo.mp4.mp4" autoplay muted playsinline></video>
-</div>
+  <div id="welcomeOverlay">
+    <video id="introVideo" src="logo.mp4.mp4" autoplay muted playsinline></video>
+    <button id="skipBtn" onclick="hideIntro()">Skip ➔</button>
+  </div>
 
-<header>
-    <h1>Pioneer Pure Market</h1>
-    <p>शुद्ध हर्बल, ऑर्गेनिक, जनरल और इलेक्ट्रॉनिक स्टोर</p>
-</header>
-
-<nav>
-    <a href="#shop">स्टोर</a>
-    <a href="#sell">प्रोडक्ट बेचें</a>
-    <a href="#track">ऑर्डर ट्रैक करें</a>
-</nav>
-
-<div class="container" id="shop">
-    <h2>कैटेगरी चुनें</h2>
-    <div class="categories">
-        <button class="cat-btn active" onclick="filterProducts('all')">सभी</button>
-        <button class="cat-btn" onclick="filterProducts('herbal')">हर्बल</button>
-        <button class="cat-btn" onclick="filterProducts('organic')">ऑर्गेनिक</button>
-        <button class="cat-btn" onclick="filterProducts('general')">जनरल आइटम</button>
-        <button class="cat-btn" onclick="filterProducts('electronics')">इलेक्ट्रॉनिक</button>
+  <header>
+    <div class="brand">
+      <h1>🌿 PiPure Market</h1>
+      <p>Shuddh • Organic • Herbal • Pi Ecosystem</p>
     </div>
-
-    <div class="products" id="productList">
-        <div class="card" data-cat="herbal">
-            <h3>शुद्ध पहाड़ी शहद</h3>
-            <p>कैटेगरी: हर्बल</p>
-            <p class="price">₹450</p>
-            <button class="buy-btn" onclick="orderItem('शुद्ध पहाड़ी शहद')">ऑर्डर करें</button>
-        </div>
-        <div class="card" data-cat="organic">
-            <h3>ऑर्गेनिक हल्दी पाउडर</h3>
-            <p>कैटेगरी: ऑर्गेनिक</p>
-            <p class="price">₹180</p>
-            <button class="buy-btn" onclick="orderItem('ऑर्गेनिक हल्दी पाउडर')">ऑर्डर करें</button>
-        </div>
-        <div class="card" data-cat="general">
-            <h3>देसी घी (1 लीटर)</h3>
-            <p>कैटेगरी: जनरल आइटम</p>
-            <p class="price">₹650</p>
-            <button class="buy-btn" onclick="orderItem('देसी घी')">ऑर्डर करें</button>
-        </div>
-        <div class="card" data-cat="electronics">
-            <h3>सोलर टॉर्च लाइट</h3>
-            <p>कैटेगरी: इलेक्ट्रॉनिक</p>
-            <p class="price">₹550</p>
-            <button class="buy-btn" onclick="orderItem('सोलर टॉर्च लाइट')">ऑर्डर करें</button>
-        </div>
+    <div>
+      <button class="pi-btn" id="piLoginBtn" onclick="connectPi()">🔗 Connect Pi Wallet</button>
     </div>
+  </header>
 
-    <div class="seller-box" id="sell">
-        <h2>विक्रेता पैनल (नया प्रोडक्ट जोड़ें)</h2>
-        <input type="text" id="pName" placeholder="प्रोडक्ट का नाम">
-        <select id="pCat">
-            <option value="herbal">हर्बल</option>
-            <option value="organic">ऑर्गेनिक</option>
-            <option value="general">जनरल आइटम</option>
-            <option value="electronics">इलेक्ट्रॉनिक</option>
-        </select>
-        <input type="number" id="pPrice" placeholder="कीमत (₹)">
-        <button class="buy-btn" style="background:#2e7d32;" onclick="addProduct()">लिस्ट करें</button>
+  <main id="storeView">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="प्रोडक्ट खोजें (जैसे: शहद, हल्दी, सोलर)..." oninput="renderProducts()" />
+      <div class="cats">
+        <button class="cat-btn active" onclick="setCat('सभी', this)">सभी</button>
+        <button class="cat-btn" onclick="setCat('हर्बल', this)">हर्बल</button>
+        <button class="cat-btn" onclick="setCat('ऑर्गेनिक', this)">ऑर्गेनिक</button>
+        <button class="cat-btn" onclick="setCat('जनरल आइटम', this)">जनरल आइटम</button>
+        <button class="cat-btn" onclick="setCat('इलेक्ट्रॉनिक', this)">इलेक्ट्रॉनिक</button>
+      </div>
     </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
 
-    <div class="seller-box" id="track">
-        <h2>ऑर्डर ट्रैकिंग</h2>
-        <input type="text" id="orderId" placeholder="अपना ऑर्डर ID डालें (जैसे: PPM101)">
-        <button class="buy-btn" onclick="trackOrder()">स्टेटस देखें</button>
-        <p id="trackResult" style="font-weight:bold; color:#2e7d32;"></p>
-    </div>
-</div>
+  <section id="ordersView" class="section">
+    <h2>📦 मेरे ऑर्डर्स और ट्रैकिंग</h2>
+    <div id="ordersList" style="margin-top:12px;">अभी तक कोई ऑर्डर नहीं है।</div>
+  </section>
 
-<script>
-    const welcomeVideo = document.getElementById('welcomeVideo');
-    const welcomeScreen = document.getElementById('welcomeScreen');
+  <section id="sellerView" class="section">
+    <h2>🏪 विक्रेता पैनल (नया प्रोडक्ट जोड़ें)</h2>
+    <form onsubmit="addProduct(event)">
+      <label>प्रोडक्ट का नाम</label>
+      <input type="text" id="pName" required placeholder="उदा. पहाड़ी राजमा" />
+      <label>कैटेगरी</label>
+      <select id="pCat">
+        <option value="हर्बल">हर्बल</option>
+        <option value="ऑर्गेनिक">ऑर्गेनिक</option>
+        <option value="जनरल आइटम">जनरल आइटम</option>
+        <option value="इलेक्ट्रॉनिक">इलेक्ट्रॉनिक</option>
+      </select>
+      <label>कीमत (₹ में)</label>
+      <input type="number" id="pPrice" required placeholder="350" />
+      <label>Pi मूल्य (π में)</label>
+      <input type="number" step="0.01" id="pPi" required placeholder="1.5" />
+      <button type="submit" class="order-btn">लिस्ट करें</button>
+    </form>
+  </section>
 
-    function hideWelcomeScreen() {
-        if (welcomeScreen) {
-            welcomeScreen.style.display = 'none';
-        }
+  <div id="infoModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="switchTab('store', this)">🏠 स्टोर</button>
+    <button onclick="switchTab('orders', this)">📦 ऑर्डर्स</button>
+    <button onclick="switchTab('seller', this)">➕ विक्रेता</button>
+    <button onclick="openInfo('about')">ℹ️ About</button>
+    <button onclick="openInfo('privacy')">🔒 Privacy</button>
+  </nav>
+
+  <script>
+    const introVideo = document.getElementById('introVideo');
+    function hideIntro() { document.getElementById('welcomeOverlay').style.display = 'none'; }
+    introVideo.onended = hideIntro;
+    introVideo.onerror = hideIntro;
+
+    let piUser = null;
+    if (window.Pi) { Pi.init({ version: "2.0", sandbox: true }); }
+    async function connectPi() {
+      if (!window.Pi) return alert("कृपया Pi Browser में खोलें।");
+      try {
+        const auth = await Pi.authenticate(['username', 'payments'], (p) => console.log(p));
+        piUser = auth.user.username;
+        document.getElementById('piLoginBtn').innerText = "✅ @" + piUser;
+      } catch (e) { alert("Pi Login रद्द या विफल: " + e.message); }
     }
 
-    if (welcomeVideo) {
-        welcomeVideo.addEventListener('ended', hideWelcomeScreen);
-        welcomeVideo.addEventListener('error', hideWelcomeScreen);
+    let currentCat = 'सभी';
+    let products = JSON.parse(localStorage.getItem('pipure_products')) || [
+      { id: 1, name: 'शुद्ध पहाड़ी शहद (500g)', cat: 'हर्बल', price: 450, pi: 2.0 },
+      { id: 2, name: 'ऑर्गेनिक हल्दी पाउडर', cat: 'ऑर्गेनिक', price: 220, pi: 1.0 },
+      { id: 3, name: 'शुद्ध देसी गाय का घी', cat: 'ऑर्गेनिक', price: 850, pi: 3.8 },
+      { id: 4, name: 'सोलर टॉर्च लाइट', cat: 'इलेक्ट्रॉनिक', price: 550, pi: 2.5 },
+      { id: 5, name: 'हर्बल तुलसी ड्रॉप्स', cat: 'हर्बल', price: 180, pi: 0.8 },
+      { id: 6, name: 'इको-फ्रेंडली जूट बैग', cat: 'जनरल आइटम', price: 150, pi: 0.7 }
+    ];
+    let orders = JSON.parse(localStorage.getItem('pipure_orders')) || [];
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
     }
 
-    function unmuteWelcomeVideo() {
-        if (welcomeVideo && welcomeVideo.muted) {
-            welcomeVideo.muted = false;
-            welcomeVideo.play();
-        }
-        document.removeEventListener('click', unmuteWelcomeVideo);
-        document.removeEventListener('touchstart', unmuteWelcomeVideo);
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('productGrid');
+      const filtered = products.filter(p => (currentCat === 'सभी' || p.cat === currentCat) && p.name.toLowerCase().includes(q));
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            <span class="badge">${p.cat}</span>
+            <h3>${p.name}</h3>
+            <div class="price">₹${p.price} <small style="color:#64748b;">(${p.pi} π)</small></div>
+          </div>
+          <button class="order-btn" onclick="placeOrder(${p.id})">ऑर्डर करें</button>
+        </div>
+      `).join('');
     }
 
-    document.addEventListener('click', unmuteWelcomeVideo);
-    document.addEventListener('touchstart', unmuteWelcomeVideo);
-
-    function filterProducts(cat) {
-        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-        document.querySelectorAll('.card').forEach(card => {
-            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
-        });
+    function placeOrder(id) {
+      const item = products.find(p => p.id === id);
+      const order = { orderId: 'PPM-' + Math.floor(1000 + Math.random()*9000), name: item.name, price: item.price, pi: item.pi, status: 'Confirmed • Packing', date: new Date().toLocaleDateString('hi-IN') };
+      orders.unshift(order);
+      localStorage.setItem('pipure_orders', JSON.stringify(orders));
+      alert(`✅ ऑर्डर सफल!\nID: ${order.orderId}\nप्रोडक्ट: ${item.name}`);
+      renderOrders();
     }
 
-    function orderItem(name) {
-        let id = "PPM" + Math.floor(100 + Math.random() * 900);
-        alert(name + " का ऑर्डर सफल रहा! आपका ऑर्डर ID: " + id + " है।");
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      if (!orders.length) return;
+      el.innerHTML = orders.map(o => `
+        <div style="border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-bottom:10px;">
+          <strong>${o.name}</strong> — ₹${o.price} (${o.pi} π)<br>
+          <small>Order ID: ${o.orderId} | तिथि: ${o.date}</small><br>
+          <span class="badge" style="margin-top:6px;">📍 स्टेटस: ${o.status}</span>
+        </div>
+      `).join('');
     }
 
-    function addProduct() {
-        let name = document.getElementById('pName').value;
-        let cat = document.getElementById('pCat').value;
-        let price = document.getElementById('pPrice').value;
-        if(!name || !price) return alert("कृपया सभी जानकारी भरें");
-        
-        let list = document.getElementById('productList');
-        list.innerHTML += `<div class="card" data-cat="${cat}">
-            <h3>${name}</h3>
-            <p>कैटेगरी: ${cat}</p>
-            <p class="price">₹${price}</p>
-            <button class="buy-btn" onclick="orderItem('${name}')">ऑर्डर करें</button>
-        </div>`;
-        alert("प्रोडक्ट सफलतापूर्वक जोड़ दिया गया!");
+    function addProduct(e) {
+      e.preventDefault();
+      const newP = { id: Date.now(), name: document.getElementById('pName').value, cat: document.getElementById('pCat').value, price: Number(document.getElementById('pPrice').value), pi: Number(document.getElementById('pPi').value) };
+      products.unshift(newP);
+      localStorage.setItem('pipure_products', JSON.stringify(products));
+      e.target.reset();
+      alert("✅ नया प्रोडक्ट स्टोर में जोड़ दिया गया है!");
+      switchTab('store', document.querySelector('.bottom-nav button'));
+      renderProducts();
     }
 
-    function trackOrder() {
-        let id = document.getElementById('orderId').value;
-        document.getElementById('trackResult').innerText = id ? "ऑर्डर " + id + ": पैक हो चुका है और जल्द ही डिलीवर होगा।" : "कृपया ऑर्डर ID डालें।";
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('storeView').style.display = tab === 'store' ? 'block' : 'none';
+      document.getElementById('ordersView').classList.toggle('active', tab === 'orders');
+      document.getElementById('sellerView').classList.toggle('active', tab === 'seller');
+      if (tab === 'orders') renderOrders();
     }
-</script>
 
+    function openInfo(type) {
+      const box = document.getElementById('modalContent');
+      box.innerHTML = type === 'about'
+        ? `<h3>🌿 About PiPure Market</h3><p style="margin-top:10px;line-height:1.6;">PiPure Market एक Pi Network आधारित ई-कॉमर्स मार्केटप्लेस है जो शुद्ध हर्बल, ऑर्गेनिक, घरेलू और सोलर/इलेक्ट्रॉनिक उत्पादों को सीधे स्थानीय विक्रेताओं और Pioneers से जोड़ता है।</p>`
+        : `<h3>🔒 Privacy Policy</h3><p style="margin-top:10px;line-height:1.6;">हम केवल Pi SDK के माध्यम से आपका Pi यूज़रनेम और ऑर्डर विवरण सुरक्षित रखते हैं। आपका कोई भी व्यक्तिगत डेटा तीसरे पक्ष के साथ साझा नहीं किया जाता।</p>`;
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    renderProducts();
+  </script>
 </body>
 </html>
+
