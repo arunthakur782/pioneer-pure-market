@@ -6,57 +6,97 @@
   <title>PiPure Market — Shuddh • Organic • Herbal</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
-    :root { --primary: #5b21b6; --secondary: #059669; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
+    :root { --primary: #5b21b6; --secondary: #059669; --accent: #fbbf24; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    /* Intro Overlay */
     #welcomeOverlay { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     #welcomeOverlay video { width: 100vw; height: 100vh; object-fit: cover; }
     #soundHint { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.65); color: #fbbf24; border: 1px solid rgba(251,191,36,0.5); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; pointer-events: none; }
     #skipBtn { position: absolute; bottom: 25px; right: 25px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; z-index: 10000; }
-    header { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .brand h1 { font-size: 1.4rem; } .brand p { font-size: 0.8rem; opacity: 0.9; }
-    .pi-btn { background: #fbbf24; color: #1e1b4b; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+    /* Header */
+    header { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 90; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .brand h1 { font-size: 1.35rem; } .brand p { font-size: 0.78rem; opacity: 0.9; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .pi-btn { background: var(--accent); color: #1e1b4b; border: none; padding: 8px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .cart-header-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+
+    /* Search & Categories */
     .controls { padding: 14px; max-width: 1100px; margin: auto; }
-    #searchInput { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 1rem; }
+    #searchInput { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 1rem; outline: none; }
+    #searchInput:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(91,33,182,0.12); }
     .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
     .cat-btn { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; white-space: nowrap; }
     .cat-btn.active { background: var(--primary); color: #fff; }
+
+    /* Product Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 14px; max-width: 1100px; margin: auto; }
-    .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .card { background: var(--card); border-radius: 14px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #f1f5f9; }
     .badge { display: inline-block; background: #ecfdf5; color: var(--secondary); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; font-weight: 600; margin-bottom: 6px; }
     .price { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: 8px 0; }
-    .order-btn { background: var(--secondary); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
-    .section { display: none; max-width: 800px; margin: 16px auto; background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .order-btn { background: var(--secondary); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; }
+    .order-btn:hover { opacity: 0.92; }
+
+    /* Sections */
+    .section { display: none; max-width: 850px; margin: 16px auto; background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
     .section.active { display: block; }
-    input, select { width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+
+    /* Cart Styles */
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e8f0; gap: 10px; flex-wrap: wrap; }
+    .qty-box { display: flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 4px 8px; border-radius: 8px; }
+    .qty-btn { background: var(--primary); color: #fff; border: none; width: 26px; height: 26px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .cart-summary { background: #f8fafc; padding: 14px; border-radius: 10px; margin-top: 14px; border: 1px solid #e2e8f0; }
+
+    /* Order Tracking Stepper */
+    .track-box { background: #f5f3ff; border: 1px solid #ddd6fe; padding: 14px; border-radius: 12px; margin-bottom: 18px; }
+    .stepper { display: flex; justify-content: space-between; margin-top: 14px; position: relative; }
+    .step { flex: 1; text-align: center; font-size: 0.78rem; font-weight: 600; color: #94a3b8; position: relative; }
+    .step.done { color: var(--secondary); }
+    .step-dot { width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 0.75rem; font-weight: 700; }
+    .step.done .step-dot { background: var(--secondary); color: #fff; }
+
+    /* Buttons */
+    .wa-btn { background: #25D366; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; }
+    .admin-status-btn { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; margin-top: 8px; }
+
+    /* Bottom Nav */
     nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-    nav.bottom-nav button { background: none; border: none; font-weight: 600; color: #475569; cursor: pointer; font-size: 0.85rem; }
+    nav.bottom-nav button { background: none; border: none; font-weight: 600; color: #475569; cursor: pointer; font-size: 0.8rem; }
     nav.bottom-nav button.active { color: var(--primary); }
+
+    /* Modal */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 500; padding: 16px; }
-    .modal-box { background: #fff; padding: 22px; border-radius: 14px; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; }
+    .modal-box { background: #fff; padding: 22px; border-radius: 14px; max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto; }
   </style>
 </head>
 <body>
 
+  <!-- Welcome Video Overlay -->
   <div id="welcomeOverlay">
     <div id="soundHint">🔊 Tap anywhere for sound</div>
     <video id="introVideo" src="logo.mp4.mp4" autoplay muted playsinline></video>
     <button id="skipBtn" onclick="event.stopPropagation(); hideIntro();">Skip ➔</button>
   </div>
 
+  <!-- Header -->
   <header>
     <div class="brand">
       <h1>🌿 PiPure Market</h1>
       <p>Shuddh • Organic • Herbal • Pi Ecosystem</p>
     </div>
-    <div>
-      <button class="pi-btn" id="piLoginBtn" onclick="connectPi()">🔗 Connect Pi Wallet</button>
+    <div class="header-actions">
+      <button class="cart-header-btn" onclick="switchTab('cart', document.getElementById('navCartBtn'))">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <button class="pi-btn" id="piLoginBtn" onclick="connectPi()">🔗 Pi Wallet</button>
     </div>
   </header>
 
+  <!-- Store View -->
   <main id="storeView">
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="प्रोडक्ट खोजें (जैसे: शहद, हल्दी, सोलर)..." oninput="renderProducts()" />
+      <input type="text" id="searchInput" placeholder="🔍 लाइव सर्च करें (जैसे: शहद, हल्दी, घी, सोलर)..." oninput="renderProducts()" />
       <div class="cats">
         <button class="cat-btn active" onclick="setCat('सभी', this)">सभी</button>
         <button class="cat-btn" onclick="setCat('हर्बल', this)">हर्बल</button>
@@ -68,44 +108,112 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
+  <!-- Cart View -->
+  <section id="cartView" class="section">
+    <h2>🛒 आपका शॉपिंग कार्ट</h2>
+    <div id="cartItemsList" style="margin-top:12px;">कार्ट खाली है।</div>
+    <div id="cartCheckoutBox" style="display:none;">
+      <div class="cart-summary">
+        <p><strong>कुल आइटम:</strong> <span id="summaryQty">0</span></p>
+        <p style="font-size:1.15rem; color:var(--primary); margin-top:4px;"><strong>कुल राशि:</strong> ₹<span id="summaryInr">0</span> (<span id="summaryPi">0</span> π)</p>
+      </div>
+      <div style="margin-top:14px;">
+        <label><strong>ग्राहक का नाम</strong></label>
+        <input type="text" id="custName" placeholder="अपना नाम लिखें" required />
+        <label><strong>मोबाइल नंबर (WhatsApp)</strong></label>
+        <input type="tel" id="custPhone" placeholder="उदा. 9876543210" required />
+        <label><strong>डिलीवरी पता</strong></label>
+        <textarea id="custAddress" rows="2" placeholder="पूरा पता और पिनकोड लिखें" required></textarea>
+        <button class="order-btn" onclick="checkoutCart()">✅ ऑर्डर कन्फर्म करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orders & Track Order View -->
   <section id="ordersView" class="section">
-    <h2>📦 मेरे ऑर्डर्स और ट्रैकिंग</h2>
+    <h2>📍 Track Order & मेरे ऑर्डर्स</h2>
+    <div class="track-box" style="margin-top:12px;">
+      <label><strong>Order ID से ट्रैक करें:</strong></label>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <input type="text" id="trackInput" placeholder="उदा. PPM-4821" style="margin:0;" />
+        <button class="pi-btn" onclick="trackSingleOrder()">ट्रैक करें</button>
+      </div>
+      <div id="trackResult" style="margin-top:12px;"></div>
+    </div>
+
+    <h3>📦 सभी ऑर्डर्स हिस्ट्री</h3>
     <div id="ordersList" style="margin-top:12px;">अभी तक कोई ऑर्डर नहीं है।</div>
   </section>
 
+  <!-- Seller / Admin Panel View -->
   <section id="sellerView" class="section">
-    <h2>🏪 विक्रेता पैनल (नया प्रोडक्ट जोड़ें)</h2>
-    <form onsubmit="addProduct(event)">
-      <label>प्रोडक्ट का नाम</label>
-      <input type="text" id="pName" required placeholder="उदा. पहाड़ी राजमा" />
-      <label>कैटेगरी</label>
-      <select id="pCat">
-        <option value="हर्बल">हर्बल</option>
-        <option value="ऑर्गेनिक">ऑर्गेनिक</option>
-        <option value="जनरल आइटम">जनरल आइटम</option>
-        <option value="इलेक्ट्रॉनिक">इलेक्ट्रॉनिक</option>
-      </select>
-      <label>कीमत (₹ में)</label>
-      <input type="number" id="pPrice" required placeholder="350" />
-      <label>Pi मूल्य (π में)</label>
-      <input type="number" step="0.01" id="pPi" required placeholder="1.5" />
-      <button type="submit" class="order-btn">लिस्ट करें</button>
-    </form>
+    <h2>🏪 विक्रेता / एडमिन पैनल</h2>
+    <p style="font-size:0.85rem; color:#64748b; margin-bottom:14px;">नया प्रोडक्ट जोड़ें या ग्राहकों के ऑर्डर का स्टेटस अपडेट करें।</p>
+
+    <div style="background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:20px;">
+      <h3>➕ नया प्रोडक्ट जोड़ें</h3>
+      <form onsubmit="addProduct(event)" style="margin-top:8px;">
+        <label>प्रोडक्ट का नाम</label>
+        <input type="text" id="pName" required placeholder="उदा. पहाड़ी राजमा" />
+        <label>कैटेगरी</label>
+        <select id="pCat">
+          <option value="हर्बल">हर्बल</option>
+          <option value="ऑर्गेनिक">ऑर्गेनिक</option>
+          <option value="जनरल आइटम">जनरल आइटम</option>
+          <option value="इलेक्ट्रॉनिक">इलेक्ट्रॉनिक</option>
+        </select>
+        <label>कीमत (₹ में)</label>
+        <input type="number" id="pPrice" required placeholder="350" />
+        <label>Pi मूल्य (π में)</label>
+        <input type="number" step="0.01" id="pPi" required placeholder="1.5" />
+        <button type="submit" class="order-btn">लिस्ट करें</button>
+      </form>
+    </div>
+
+    <h3>🛠️ एडमिन ऑर्डर मैनेजमेंट (स्टेटस अपडेट करें)</h3>
+    <div id="adminOrdersList" style="margin-top:10px;">कोई ऑर्डर उपलब्ध नहीं है।</div>
   </section>
 
+  <!-- Info Modal -->
   <div id="infoModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box" id="modalContent"></div>
   </div>
 
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="active" onclick="switchTab('store', this)">🏠 स्टोर</button>
-    <button onclick="switchTab('orders', this)">📦 ऑर्डर्स</button>
-    <button onclick="switchTab('seller', this)">➕ विक्रेता</button>
-    <button onclick="openInfo('about')">ℹ️ About</button>
-    <button onclick="openInfo('privacy')">🔒 Privacy</button>
+    <button class="active" id="navStoreBtn" onclick="switchTab('store', this)">🏠 स्टोर</button>
+    <button id="navCartBtn" onclick="switchTab('cart', this)">🛒 कार्ट (<span id="navCartCount">0</span>)</button>
+    <button id="navOrdersBtn" onclick="switchTab('orders', this)">📍 ट्रैक/ऑर्डर</button>
+    <button id="navSellerBtn" onclick="switchTab('seller', this)">🛠️ एडमिन</button>
+    <button onclick="openInfo('about')">ℹ️ Info</button>
   </nav>
 
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD53PwIBaiVlvTAKtAMquv3CBy3XvLtGls",
+      authDomain: "pioneer-pure-market.firebaseapp.com",
+      projectId: "pioneer-pure-market",
+      storageBucket: "pioneer-pure-market.firebasestorage.app",
+      messagingSenderId: "455330947140",
+      appId: "1:455330947140:web:87fe5bec9c854a7a895c11",
+      measurementId: "G-G3KHC1Z6DQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    window.firebaseApp = app;
+  </script>
+
+  <!-- Main App Logic -->
   <script>
+    // अपना WhatsApp नंबर यहाँ सेट करें (देश कोड 91 के साथ, बिना + के)
+    const SELLER_WHATSAPP_NUMBER = "919800000000";
+
+    // Intro Video & Audio
     const introVideo = document.getElementById('introVideo');
     const welcomeOverlay = document.getElementById('welcomeOverlay');
     const soundHint = document.getElementById('soundHint');
@@ -141,29 +249,26 @@
         introVideo.muted = false;
         introVideo.volume = 1.0;
         const playPromise = introVideo.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => playFallbackChime());
-        }
+        if (playPromise !== undefined) playPromise.catch(() => playFallbackChime());
       } else {
         playFallbackChime();
       }
       document.removeEventListener('click', unlockWelcomeAudio);
       document.removeEventListener('touchstart', unlockWelcomeAudio);
     }
-
     document.addEventListener('click', unlockWelcomeAudio);
     document.addEventListener('touchstart', unlockWelcomeAudio);
 
     function hideIntro() {
       welcomeOverlay.style.display = 'none';
-      introVideo.pause();
+      if (introVideo) introVideo.pause();
     }
-    introVideo.onended = hideIntro;
-    introVideo.onerror = () => {
-      playFallbackChime();
-      hideIntro();
-    };
+    if (introVideo) {
+      introVideo.onended = hideIntro;
+      introVideo.onerror = () => { playFallbackChime(); hideIntro(); };
+    }
 
+    // Pi SDK Auth
     let piUser = null;
     if (window.Pi) { Pi.init({ version: "2.0", sandbox: true }); }
     async function connectPi() {
@@ -175,6 +280,8 @@
       } catch (e) { alert("Pi Login रद्द या विफल: " + e.message); }
     }
 
+    // State Data
+    const STATUS_FLOW = ['Pending', 'Packed', 'Shipped', 'Delivered'];
     let currentCat = 'सभी';
     let products = JSON.parse(localStorage.getItem('pipure_products')) || [
       { id: 1, name: 'शुद्ध पहाड़ी शहद (500g)', cat: 'हर्बल', price: 450, pi: 2.0 },
@@ -184,8 +291,10 @@
       { id: 5, name: 'हर्बल तुलसी ड्रॉप्स', cat: 'हर्बल', price: 180, pi: 0.8 },
       { id: 6, name: 'इको-फ्रेंडली जूट बैग', cat: 'जनरल आइटम', price: 150, pi: 0.7 }
     ];
+    let cart = JSON.parse(localStorage.getItem('pipure_cart')) || [];
     let orders = JSON.parse(localStorage.getItem('pipure_orders')) || [];
 
+    // Category & Live Search
     function setCat(cat, btn) {
       currentCat = cat;
       document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
@@ -194,70 +303,323 @@
     }
 
     function renderProducts() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const grid = document.getElementById('productGrid');
-      const filtered = products.filter(p => (currentCat === 'सभी' || p.cat === currentCat) && p.name.toLowerCase().includes(q));
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div>
-            <span class="badge">${p.cat}</span>
-            <h3>${p.name}</h3>
-            <div class="price">₹${p.price} <small style="color:#64748b;">(${p.pi} π)</small></div>
+      const filtered = products.filter(p =>
+        (currentCat === 'सभी' || p.cat === currentCat) &&
+        (p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:20px; color:#64748b;">कोई प्रोडक्ट नहीं मिला।</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inCart = cart.find(c => c.id === p.id);
+        return `
+          <div class="card">
+            <div>
+              <span class="badge">${p.cat}</span>
+              <h3>${p.name}</h3>
+              <div class="price">₹${p.price} <small style="color:#64748b;">(${p.pi} π)</small></div>
+            </div>
+            ${inCart ? `
+              <div style="display:flex; justify-content:space-between; align-items:center; background:#ecfdf5; padding:6px 10px; border-radius:8px;">
+                <button class="qty-btn" onclick="updateCartQty(${p.id}, -1)">-</button>
+                <strong style="color:var(--secondary);">${inCart.qty} कार्ट में</strong>
+                <button class="qty-btn" onclick="updateCartQty(${p.id}, 1)">+</button>
+              </div>
+            ` : `
+              <button class="order-btn" onclick="addToCart(${p.id})">🛒 कार्ट में जोड़ें</button>
+            `}
           </div>
-          <button class="order-btn" onclick="placeOrder(${p.id})">ऑर्डर करें</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function placeOrder(id) {
-      const item = products.find(p => p.id === id);
-      const order = { orderId: 'PPM-' + Math.floor(1000 + Math.random()*9000), name: item.name, price: item.price, pi: item.pi, status: 'Confirmed • Packing', date: new Date().toLocaleDateString('hi-IN') };
-      orders.unshift(order);
+    // Cart Functions
+    function saveCart() {
+      localStorage.setItem('pipure_cart', JSON.stringify(cart));
+      updateCartBadges();
+      renderProducts();
+      renderCart();
+    }
+
+    function updateCartBadges() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').innerText = totalQty;
+      document.getElementById('navCartCount').innerText = totalQty;
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartItemsList');
+      const checkoutBox = document.getElementById('cartCheckoutBox');
+
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color:#64748b; padding:12px 0;">आपका कार्ट अभी खाली है। स्टोर से प्रोडक्ट जोड़ें।</p>`;
+        checkoutBox.style.display = 'none';
+        return;
+      }
+
+      checkoutBox.style.display = 'block';
+      let totalQty = 0, totalInr = 0, totalPi = 0;
+
+      listEl.innerHTML = cart.map(item => {
+        totalQty += item.qty;
+        totalInr += item.price * item.qty;
+        totalPi += item.pi * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small style="color:#64748b;">₹${item.price} (${item.pi} π) × ${item.qty}</small>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, -1)">-</button>
+              <strong>${item.qty}</strong>
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summaryQty').innerText = totalQty;
+      document.getElementById('summaryInr').innerText = totalInr;
+      document.getElementById('summaryPi').innerText = totalPi.toFixed(2);
+    }
+
+    // Place Order & Generate Unique Order ID
+    function checkoutCart() {
+      if (!cart.length) return;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!name || !phone || !address) {
+        return alert("कृपया अपना नाम, मोबाइल नंबर और पूरा पता भरें।");
+      }
+
+      const uniqueId = 'PPM-' + Math.floor(100000 + Math.random() * 900000);
+      const totalInr = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const totalPi = Number(cart.reduce((s, i) => s + i.pi * i.qty, 0).toFixed(2));
+
+      const newOrder = {
+        orderId: uniqueId,
+        customerName: name,
+        customerPhone: phone,
+        customerAddress: address,
+        piUser: piUser || 'Guest Pioneer',
+        items: [...cart],
+        totalInr,
+        totalPi,
+        status: 'Pending',
+        date: new Date().toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+
+      orders.unshift(newOrder);
       localStorage.setItem('pipure_orders', JSON.stringify(orders));
-      alert(`✅ ऑर्डर सफल!\nID: ${order.orderId}\nप्रोडक्ट: ${item.name}`);
-      renderOrders();
+
+      cart = [];
+      saveCart();
+
+      document.getElementById('trackInput').value = uniqueId;
+      switchTab('orders', document.getElementById('navOrdersBtn'));
+      trackSingleOrder();
+
+      // Confirmation Modal with direct WhatsApp Button
+      const modal = document.getElementById('modalContent');
+      modal.innerHTML = `
+        <h3 style="color:var(--secondary);">✅ ऑर्डर सफलतापूर्वक दर्ज!</h3>
+        <p style="margin-top:8px;">आपकी यूनिक Order ID: <strong>${uniqueId}</strong></p>
+        <p style="font-size:0.9rem; color:#475569; margin-top:4px;">कुल भुगतान: ₹${totalInr} (${totalPi} π)</p>
+        <button class="wa-btn" style="width:100%; justify-content:center; padding:12px; margin-top:14px;" onclick="sendOrderToWhatsApp('${uniqueId}')">
+          📲 WhatsApp पर ऑर्डर डिटेल भेजें
+        </button>
+        <button class="pi-btn" style="width:100%; margin-top:8px;" onclick="document.getElementById('infoModal').style.display='none'">ठीक है</button>
+      `;
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    // WhatsApp Share Helper
+    function sendOrderToWhatsApp(orderId) {
+      const o = orders.find(x => x.orderId === orderId);
+      if (!o) return;
+      const itemsText = o.items.map(i => `• ${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join('%0A');
+      const msg = `*🌿 PiPure Market - नया ऑर्डर*%0A` +
+                  `*Order ID:* ${o.orderId}%0A` +
+                  `*स्टेटस:* ${o.status}%0A` +
+                  `*ग्राहक:* ${o.customerName} (${o.customerPhone})%0A` +
+                  `*पता:* ${o.customerAddress}%0A%0A` +
+                  `*आइटम्स:*%0A${itemsText}%0A%0A` +
+                  `*कुल राशि:* ₹${o.totalInr} (${o.totalPi} π)`;
+      window.open(`https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Track Order Stepper UI
+    function getStepperHTML(currentStatus) {
+      const currentIdx = STATUS_FLOW.indexOf(currentStatus);
+      return `
+        <div class="stepper">
+          ${STATUS_FLOW.map((st, idx) => `
+            <div class="step ${idx <= currentIdx ? 'done' : ''}">
+              <div class="step-dot">${idx <= currentIdx ? '✓' : idx + 1}</div>
+              ${st}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function trackSingleOrder() {
+      const id = document.getElementById('trackInput').value.trim().toUpperCase();
+      const resBox = document.getElementById('trackResult');
+      if (!id) {
+        resBox.innerHTML = `<small style="color:#dc2626;">कृपया Order ID दर्ज करें।</small>`;
+        return;
+      }
+      const o = orders.find(x => x.orderId.toUpperCase() === id);
+      if (!o) {
+        resBox.innerHTML = `<small style="color:#dc2626;">❌ "${id}" से कोई ऑर्डर नहीं मिला।</small>`;
+        return;
+      }
+      resBox.innerHTML = `
+        <div style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e1;">
+          <strong>Order ID: ${o.orderId}</strong> — <span style="color:var(--primary); font-weight:700;">${o.status}</span><br>
+          <small>ग्राहक: ${o.customerName} | कुल: ₹${o.totalInr} (${o.totalPi} π)</small>
+          ${getStepperHTML(o.status)}
+        </div>
+      `;
     }
 
     function renderOrders() {
       const el = document.getElementById('ordersList');
-      if (!orders.length) return;
+      if (!orders.length) {
+        el.innerHTML = `<p style="color:#64748b;">अभी तक कोई ऑर्डर नहीं है।</p>`;
+        return;
+      }
       el.innerHTML = orders.map(o => `
-        <div style="border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-bottom:10px;">
-          <strong>${o.name}</strong> — ₹${o.price} (${o.pi} π)<br>
-          <small>Order ID: ${o.orderId} | तिथि: ${o.date}</small><br>
-          <span class="badge" style="margin-top:6px;">📍 स्टेटस: ${o.status}</span>
+        <div style="border:1px solid #e2e8f0; padding:14px; border-radius:12px; margin-bottom:12px; background:#fafafa;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong>🆔 ${o.orderId}</strong>
+            <span class="badge">📍 ${o.status}</span>
+          </div>
+          <p style="font-size:0.9rem; margin-top:4px;">${o.items.map(i => `${i.name} (x${i.qty})`).join(', ')}</p>
+          <small style="color:#64748b;">कुल: ₹${o.totalInr} (${o.totalPi} π) | तिथि: ${o.date}</small>
+          ${getStepperHTML(o.status)}
+          <div style="margin-top:10px;">
+            <button class="wa-btn" onclick="sendOrderToWhatsApp('${o.orderId}')">📲 WhatsApp पर भेजें</button>
+          </div>
         </div>
       `).join('');
     }
 
+    // Admin Panel: Update Status & Add Product
+    function advanceOrderStatus(orderId) {
+      const o = orders.find(x => x.orderId === orderId);
+      if (!o) return;
+      const idx = STATUS_FLOW.indexOf(o.status);
+      if (idx < STATUS_FLOW.length - 1) {
+        o.status = STATUS_FLOW[idx + 1];
+        localStorage.setItem('pipure_orders', JSON.stringify(orders));
+        renderAdminOrders();
+        renderOrders();
+      }
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById('adminOrdersList');
+      if (!orders.length) {
+        el.innerHTML = `<p style="color:#64748b;">अभी कोई ऑर्डर नहीं है।</p>`;
+        return;
+      }
+      el.innerHTML = orders.map(o => {
+        const idx = STATUS_FLOW.indexOf(o.status);
+        const nextStatus = idx < STATUS_FLOW.length - 1 ? STATUS_FLOW[idx + 1] : null;
+        return `
+          <div style="border:1px solid #cbd5e1; padding:12px; border-radius:10px; margin-bottom:10px; background:#fff;">
+            <strong>${o.orderId}</strong> — ${o.customerName} (${o.customerPhone})<br>
+            <small>पता: ${o.customerAddress}</small><br>
+            <small>आइटम्स: ${o.items.map(i => `${i.name} ×${i.qty}`).join(', ')} | <strong>₹${o.totalInr} (${o.totalPi} π)</strong></small><br>
+            <span class="badge" style="margin-top:6px;">वर्तमान स्टेटस: ${o.status}</span><br>
+            ${nextStatus ? `
+              <button class="admin-status-btn" onclick="advanceOrderStatus('${o.orderId}')">
+                ⚡ स्टेटस अपडेट करें ➔ ${nextStatus}
+              </button>
+            ` : `<small style="color:var(--secondary); font-weight:700;">✅ ऑर्डर डिलीवर हो चुका है</small>`}
+            <button class="wa-btn" style="margin-left:6px;" onclick="sendOrderToWhatsApp('${o.orderId}')">📲 WhatsApp</button>
+          </div>
+        `;
+      }).join('');
+    }
+
     function addProduct(e) {
       e.preventDefault();
-      const newP = { id: Date.now(), name: document.getElementById('pName').value, cat: document.getElementById('pCat').value, price: Number(document.getElementById('pPrice').value), pi: Number(document.getElementById('pPi').value) };
+      const newP = {
+        id: Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        cat: document.getElementById('pCat').value,
+        price: Number(document.getElementById('pPrice').value),
+        pi: Number(document.getElementById('pPi').value)
+      };
       products.unshift(newP);
       localStorage.setItem('pipure_products', JSON.stringify(products));
       e.target.reset();
       alert("✅ नया प्रोडक्ट स्टोर में जोड़ दिया गया है!");
-      switchTab('store', document.querySelector('.bottom-nav button'));
+      switchTab('store', document.getElementById('navStoreBtn'));
       renderProducts();
     }
 
+    // Navigation & Modal
     function switchTab(tab, btn) {
       document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+
       document.getElementById('storeView').style.display = tab === 'store' ? 'block' : 'none';
+      document.getElementById('cartView').classList.toggle('active', tab === 'cart');
       document.getElementById('ordersView').classList.toggle('active', tab === 'orders');
       document.getElementById('sellerView').classList.toggle('active', tab === 'seller');
+
+      if (tab === 'cart') renderCart();
       if (tab === 'orders') renderOrders();
+      if (tab === 'seller') renderAdminOrders();
     }
 
     function openInfo(type) {
       const box = document.getElementById('modalContent');
-      box.innerHTML = type === 'about'
-        ? `<h3>🌿 About PiPure Market</h3><p style="margin-top:10px;line-height:1.6;">PiPure Market (Pioneer Pure Market) is a decentralized Pi Network P2P marketplace connecting local farmers and artisans directly with Pioneers for pure herbal, organic, and solar products using seamless Pi (π) payments with 0% middleman commission.</p>`
-        : `<h3>🔒 Privacy Policy</h3><p style="margin-top:10px;line-height:1.6;">We strictly follow Pi Network Ecosystem privacy standards: we only authenticate your Pi Username via the official Pi SDK to process and track P2P orders, with zero third-party data sharing and full user data control.</p>`;
+      box.innerHTML = `
+        <h3>🌿 About PiPure Market</h3>
+        <p style="margin-top:8px; line-height:1.6;">PiPure Market (Pioneer Pure Market) स्थानीय किसानों और कारीगरों को सीधे Pioneers से जोड़ने वाला एक विकेंद्रीकृत Pi Network P2P मार्केटप्लेस है।</p>
+        <hr style="margin:12px 0; border:none; border-top:1px solid #e2e8f0;">
+        <h3>🔒 Privacy Policy</h3>
+        <p style="margin-top:8px; line-height:1.6;">हम केवल ऑर्डर प्रोसेसिंग और ट्रैकिंग के लिए आधिकारिक Pi SDK के माध्यम से आपका Pi Username प्रमाणित करते हैं। कोई थर्ड-पार्टी डेटा शेयरिंग नहीं की जाती।</p>
+      `;
       document.getElementById('infoModal').style.display = 'flex';
     }
 
+    // Initial Render
+    updateCartBadges();
     renderProducts();
   </script>
 </body>
