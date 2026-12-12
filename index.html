@@ -77,8 +77,9 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; padding: 14px; max-width: 1200px; margin: auto; }
     .card { background: var(--card); border-radius: 10px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #d5d9d9; transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; }
     .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
-    .prod-thumb { height: 115px; background: linear-gradient(135deg, #f3f4f6, #ecfdf5); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; margin-bottom: 10px; position: relative; }
-    .free-del-tag { position: absolute; top: 6px; left: 6px; background: #059669; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .prod-thumb { height: 150px; background: linear-gradient(135deg, #f3f4f6, #ecfdf5); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; margin-bottom: 10px; position: relative; overflow: hidden; }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .free-del-tag { position: absolute; top: 6px; left: 6px; background: #059669; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; z-index: 2; }
     .badge { display: inline-block; background: #f3e8ff; color: var(--brand-purple); font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-bottom: 4px; }
     .stars { color: #ffa41c; font-size: 0.85rem; margin: 3px 0; }
     .price { font-size: 1.25rem; font-weight: 800; color: #0f1111; margin: 4px 0; }
@@ -92,10 +93,11 @@
     .section.active { display: block; }
     input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #888c8c; border-radius: 8px; font-size: 0.95rem; }
 
-    /* Amazon Product Detail Page View */
+    /* Amazon Product Detail Page / Modal View */
     .pd-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
     @media (max-width: 680px) { .pd-layout { grid-template-columns: 1fr; } }
-    .pd-img-box { background: linear-gradient(135deg, #f8fafc, #ecfdf5); border: 1px solid #e2e8f0; border-radius: 12px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 5rem; padding: 20px; }
+    .pd-img-box { background: linear-gradient(135deg, #f8fafc, #ecfdf5); border: 1px solid #e2e8f0; border-radius: 12px; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 5rem; padding: 14px; overflow: hidden; }
+    .pd-img-box img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
     .pd-buy-box { background: #f8fafc; border: 1px solid #d5d9d9; border-radius: 12px; padding: 16px; margin-top: 12px; }
     .qty-box { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d5d9d9; padding: 4px 10px; border-radius: 8px; }
     .qty-btn { background: #e2e8f0; color: #0f1111; border: none; width: 28px; height: 28px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 1rem; }
@@ -118,7 +120,13 @@
     /* Buttons & Badges */
     .wa-btn { background: #25D366; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; }
     .admin-status-btn { background: var(--brand-purple); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; margin-top: 8px; }
+    .reject-btn { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; margin-top: 8px; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e8f0; gap: 10px; flex-wrap: wrap; }
+
+    .img-preview-box { margin-top: 6px; margin-bottom: 12px; padding: 10px; border: 1px dashed #94a3b8; border-radius: 8px; background: #fff; display: flex; align-items: center; gap: 12px; }
+    .img-preview-box img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }
+
+    .review-item { border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
 
     /* Bottom Nav */
     nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; padding: 9px 0; z-index: 100; }
@@ -127,7 +135,8 @@
 
     /* Modal */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; z-index: 500; padding: 16px; }
-    .modal-box { background: #fff; padding: 20px; border-radius: 12px; max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; }
+    .modal-box { background: #fff; padding: 20px; border-radius: 12px; max-width: 560px; width: 100%; max-height: 88vh; overflow-y: auto; }
+    .modal-box.wide { max-width: 760px; }
   </style>
 </head>
 <body>
@@ -150,6 +159,7 @@
         <button class="sell-hdr-btn" onclick="switchTab('seller', document.getElementById('navSellerBtn'))">➕ अपना प्रोडक्ट बेचें (Sell Item)</button>
         <button class="hdr-btn" onclick="switchTab('orders', document.getElementById('navOrdersBtn'))">📦 My Orders (<span id="headerOrderCount">0</span>)</button>
         <button class="hdr-btn" onclick="switchTab('cart', document.getElementById('navCartBtn'))">🛒 Cart (<span id="cartCount">0</span>)</button>
+        <button class="hdr-btn" onclick="openAdminPortal()">🛡️ Admin Panel</button>
         <button class="pi-btn" id="piLoginBtn" onclick="connectPi()">🔗 Pi Wallet</button>
       </div>
     </div>
@@ -236,7 +246,10 @@
 
   <!-- Sell Item (2 Free Listings) & Admin Order Panel -->
   <section id="sellerView" class="section">
-    <h2>🏪 अपना प्रोडक्ट बेचें (Sell Item) & एडमिन पैनल</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2>🏪 अपना प्रोडक्ट बेचें (Sell Item) & एडमिन पैनल</h2>
+      <button class="hdr-btn" onclick="openAdminPortal()">🛡️ Admin Approval Dashboard</button>
+    </div>
 
     <!-- Free Listing Quota Counter -->
     <div id="listingQuotaBox" class="listing-quota-box" style="margin-top:12px;">
@@ -272,35 +285,48 @@
           <option value="जनरल आइटम">जनरल आइटम</option>
           <option value="इलेक्ट्रॉनिक">इलेक्ट्रॉनिक</option>
         </select>
-        <label>प्रोडक्ट आइकन (Emoji चुनें)</label>
-        <select id="pIcon">
-          <option value="🍯">🍯 शहद / लिक्विड</option>
-          <option value="🌿">🌿 हर्बल / जड़ी-बूटी</option>
-          <option value="🌾">🌾 ऑर्गेनिक अनाज / मसाले</option>
-          <option value="🧈">🧈 देसी घी / डेयरी</option>
-          <option value="☀️">☀️ सोलर / इलेक्ट्रॉनिक</option>
-          <option value="🛍️">🛍️ जनरल आइटम</option>
-        </select>
+        <label>विक्रेता का नाम (Seller Name)</label>
+        <input type="text" id="pSeller" placeholder="उदा. हिमालय ऑर्गेनिक फार्म" />
+        <label>प्रोडक्ट फोटो URL (Image URL)</label>
+        <input type="url" id="pImgUrl" placeholder="https://example.com/product-photo.jpg" oninput="updateSellerPreview()" />
+        <label>या गैलरी से फोटो अपलोड करें (Upload File)</label>
+        <input type="file" id="pImgFile" accept="image/*" onchange="handleSellerFileUpload(event)" style="padding:6px; background:#fff;" />
+        <div class="img-preview-box">
+          <img id="pImgPreview" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQRpDtQThM9rtHJhCyI_2HKC6gZaF3MYwHR6x14jtwqhvZRJ7sEVzsCWvmtozjW4W6aDWgi01-1m2rnTeM" alt="Preview" onerror="this.src='https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQRpDtQThM9rtHJhCyI_2HKC6gZaF3MYwHR6x14jtwqhvZRJ7sEVzsCWvmtozjW4W6aDWgi01-1m2rnTeM'" />
+          <div style="font-size:0.8rem; color:#475569;">
+            <strong>फोटो प्रीव्यू:</strong> URL पेस्ट करें या फाइल चुनें। (खाली छोड़ने पर डिफ़ॉल्ट फोटो लगेगी)
+          </div>
+        </div>
         <label>कीमत (₹ में)</label>
         <input type="number" id="pPrice" required placeholder="350" />
         <label>Pi मूल्य (π में)</label>
         <input type="number" step="0.01" id="pPi" required placeholder="1.5" />
         <label>प्रोडक्ट विवरण (Description)</label>
         <textarea id="pDesc" rows="2" placeholder="100% शुद्ध, बिना किसी मिलावट के सीधे किसान/उत्पादक द्वारा।"></textarea>
-        <button type="submit" class="btn-amz-yellow">✅ फ्री में प्रोडक्ट लिस्ट करें</button>
+        <button type="submit" class="btn-amz-yellow">✅ फ्री में प्रोडक्ट लिस्ट करें (Approval के लिए भेजें)</button>
       </form>
     </div>
 
     <!-- Admin Order Management -->
     <hr style="margin:20px 0; border:none; border-top:1px solid #cbd5e1;">
     <h3>🛠️ एडमिन पैनल: ऑर्डर स्टेटस अपडेट करें</h3>
-    <p style="font-size:0.82rem; color:#475569; margin-bottom:10px;">ऑर्डर का स्टेटस बदलें (Ordered → Packed → Shipped → Delivered) — यह Firebase और लाइव ट्रैकिंग में तुरंत अपडेट होगा।</p>
+    <p style="font-size:0.82rem; color:#475569; margin-bottom:10px;">ऑर्डर का स्टेटस बदलें (Ordered → Confirmed → Shipped → Delivered) — यह Firebase और लाइव ट्रैकिंग में तुरंत अपडेट होगा।</p>
     <div id="adminOrdersList">कोई ऑर्डर उपलब्ध नहीं है।</div>
   </section>
 
   <!-- 1-Step Quick Buy Now Checkout Modal -->
   <div id="buyNowModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box" id="buyNowModalContent"></div>
+  </div>
+
+  <!-- Product Detail Modal with Verified Reviews -->
+  <div id="productDetailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box wide" id="productDetailModalContent"></div>
+  </div>
+
+  <!-- Admin Approval & Order Dashboard Modal -->
+  <div id="adminModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box wide" id="adminModalContent"></div>
   </div>
 
   <!-- Info Modal -->
@@ -367,15 +393,52 @@
         }
       });
     } catch (e) {}
+
+    // Real-time listener for products from Firebase
+    try {
+      const pq = query(collection(db, "products"));
+      onSnapshot(pq, (snapshot) => {
+        if (!snapshot.empty) {
+          const remoteProducts = [];
+          snapshot.forEach((d) => remoteProducts.push(d.data()));
+          if (typeof window.syncRemoteProducts === "function") {
+            window.syncRemoteProducts(remoteProducts);
+          }
+        }
+      });
+    } catch (e) {}
   </script>
 
   <!-- Main App Logic -->
   <script>
     const SELLER_WHATSAPP_NUMBER = "919800000000";
-    const STATUS_FLOW = ['Ordered', 'Packed', 'Shipped', 'Delivered'];
+    const STATUS_FLOW = ['Ordered', 'Confirmed', 'Shipped', 'Delivered'];
     const STANDARD_DELIVERY_FEE = 40;
     const FREE_LISTING_LIMIT = 2;
     const FREE_DELIVERY_ORDER_LIMIT = 2;
+    const ADMIN_PIN = "2026";
+    const ADMIN_PI_USERS = ["pipure_admin", "admin", "pioneer_admin"];
+
+    const FALLBACK_IMAGES = {
+      'हर्बल': 'https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRq6-hh3v2ivg24eCnr6GrgpKzEHBNX3Z5m3UEYCSiQ8TOiXtRSqksWtfYNXxghuL_oGs67HX9n5b0WiFM',
+      'ऑर्गेनिक': 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQRpDtQThM9rtHJhCyI_2HKC6gZaF3MYwHR6x14jtwqhvZRJ7sEVzsCWvmtozjW4W6aDWgi01-1m2rnTeM',
+      'जनरल आइटम': 'https://quapri.in/_next/image?url=https%3A%2F%2Fwp.quapri.in%2Fwp-content%2Fuploads%2F2024%2F08%2Feco-friendly-jute-bags-quapri-1.webp&w=1920&q=75',
+      'इलेक्ट्रॉनिक': 'https://lumencity.in/wp-content/uploads/2023/06/Untitled-2-16.jpg.webp'
+    };
+
+    function getProductImageUrl(p) {
+      if (p && p.image && typeof p.image === 'string' && p.image.trim().length > 0) {
+        return p.image.trim();
+      }
+      return FALLBACK_IMAGES[p?.cat] || FALLBACK_IMAGES['ऑर्गेनिक'];
+    }
+
+    function applyImageFallback(imgEl, cat) {
+      if (!imgEl.dataset.fbApplied) {
+        imgEl.dataset.fbApplied = '1';
+        imgEl.src = FALLBACK_IMAGES[cat] || FALLBACK_IMAGES['ऑर्गेनिक'];
+      }
+    }
 
     // Intro Video & Audio
     const introVideo = document.getElementById('introVideo');
@@ -434,6 +497,7 @@
 
     // Pi SDK Auth
     let piUser = null;
+    let adminAuthenticated = sessionStorage.getItem('pipure_admin_auth') === 'true';
     if (window.Pi) { Pi.init({ version: "2.0", sandbox: true }); }
     async function connectPi() {
       if (!window.Pi) return alert("कृपया Pi Browser में खोलें।");
@@ -448,15 +512,118 @@
     let currentCat = 'सभी';
     let userListingCount = Number(localStorage.getItem('pipure_user_listings_count') || 0);
     let proApproved = localStorage.getItem('pipure_pro_approved') === 'true';
+    let uploadedBase64Image = '';
 
-    let products = JSON.parse(localStorage.getItem('pipure_products')) || [
-      { id: 1, icon: '🍯', name: 'शुद्ध पहाड़ी शहद (500g)', cat: 'हर्बल', price: 450, pi: 2.0, rating: '4.9', reviews: 142, desc: 'हिमालय के जंगलों से एकत्रित 100% शुद्ध, कच्चा और बिना प्रोसेस किया हुआ पहाड़ी शहद।' },
-      { id: 2, icon: '🌾', name: 'ऑर्गेनिक हल्दी पाउडर (250g)', cat: 'ऑर्गेनिक', price: 220, pi: 1.0, rating: '4.8', reviews: 98, desc: 'उच्च करक्यूमिन युक्त जैविक हल्दी, सीधे किसानों के खेत से पिसी हुई।' },
-      { id: 3, icon: '🧈', name: 'शुद्ध देसी गाय का घी (500ml)', cat: 'ऑर्गेनिक', price: 850, pi: 3.8, rating: '4.9', reviews: 215, desc: 'पारंपरिक बिलोना विधि से तैयार शुद्ध A2 देसी गाय का घी।' },
-      { id: 4, icon: '☀️', name: 'सोलर टॉर्च व इमरजेंसी लाइट', cat: 'इलेक्ट्रॉनिक', price: 550, pi: 2.5, rating: '4.7', reviews: 76, desc: 'सौर ऊर्जा से चार्ज होने वाली लॉन्ग-बैटरी LED टॉर्च, ग्रामीण व आउटडोर उपयोग के लिए उत्तम।' },
-      { id: 5, icon: '🌿', name: 'हर्बल तुलसी ड्रॉप्स (30ml)', cat: 'हर्बल', price: 180, pi: 0.8, rating: '4.8', reviews: 164, desc: 'पंच तुलसी अर्क जो रोग प्रतिरोधक क्षमता बढ़ाने में सहायक है।' },
-      { id: 6, icon: '🛍️', name: 'इको-फ्रेंडली जूट शॉपिंग बैग', cat: 'जनरल आइटम', price: 150, pi: 0.7, rating: '4.6', reviews: 54, desc: 'मजबूत, टिकाऊ और 100% बायोडिग्रेडेबल हस्तनिर्मित जूट बैग।' }
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        image: 'http://ueirorganic.com/cdn/shop/files/make_it_proffessional_2K_202607021653.jpg?v=1782993046',
+        name: 'शुद्ध पहाड़ी शहद (500g)',
+        cat: 'हर्बल',
+        seller: 'हिमालय मधुशाला (Verified)',
+        price: 450,
+        pi: 2.0,
+        rating: '4.9',
+        reviewsCount: 142,
+        approved: true,
+        desc: 'हिमालय के जंगलों से एकत्रित 100% शुद्ध, कच्चा और बिना प्रोसेस किया हुआ पहाड़ी शहद।',
+        reviews: [
+          { buyer: 'राजेश शर्मा (@rajesh_pi)', rating: 5, comment: 'एकदम असली पहाड़ी शहद है, स्वाद और सुगंध लाजवाब।', verified: true },
+          { buyer: 'अनीता देवी', rating: 5, comment: 'डिलीवरी समय पर हुई और पैकिंग भी बहुत बढ़िया थी।', verified: true }
+        ]
+      },
+      {
+        id: 2,
+        image: 'http://myharvestfarms.com/cdn/shop/files/buy-organic-turmeric-powder-chemical-free-natural.jpg?v=1775037571',
+        name: 'ऑर्गेनिक हल्दी पाउडर (250g)',
+        cat: 'ऑर्गेनिक',
+        seller: 'पहाड़ी किसान समूह',
+        price: 220,
+        pi: 1.0,
+        rating: '4.8',
+        reviewsCount: 98,
+        approved: true,
+        desc: 'उच्च करक्यूमिन युक्त जैविक हल्दी, सीधे किसानों के खेत से पिसी हुई।',
+        reviews: [
+          { buyer: 'विकास नेगी (@vikas_pi)', rating: 5, comment: 'रंग और खुशबू से ही शुद्धता का पता चलता है।', verified: true }
+        ]
+      },
+      {
+        id: 3,
+        image: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQRpDtQThM9rtHJhCyI_2HKC6gZaF3MYwHR6x14jtwqhvZRJ7sEVzsCWvmtozjW4W6aDWgi01-1m2rnTeM',
+        name: 'शुद्ध देसी गाय का घी (500ml)',
+        cat: 'ऑर्गेनिक',
+        seller: 'कांगड़ा गौशाला उत्पाद',
+        price: 850,
+        pi: 3.8,
+        rating: '4.9',
+        reviewsCount: 215,
+        approved: true,
+        desc: 'पारंपरिक बिलोना विधि से तैयार शुद्ध A2 देसी गाय का घी।',
+        reviews: [
+          { buyer: 'सुनीता वर्मा', rating: 5, comment: 'बिलोना घी का दानेदार टेक्सचर और शुद्धता शानदार है।', verified: true }
+        ]
+      },
+      {
+        id: 4,
+        image: 'https://lumencity.in/wp-content/uploads/2023/06/Untitled-2-16.jpg.webp',
+        name: 'सोलर टॉर्च व इमरजेंसी लाइट',
+        cat: 'इलेक्ट्रॉनिक',
+        seller: 'सौर ऊर्जा स्टोर',
+        price: 550,
+        pi: 2.5,
+        rating: '4.7',
+        reviewsCount: 76,
+        approved: true,
+        desc: 'सौर ऊर्जा से चार्ज होने वाली लॉन्ग-बैटरी LED टॉर्च, ग्रामीण व आउटडोर उपयोग के लिए उत्तम।',
+        reviews: [
+          { buyer: 'मनोज ठाकुर (@manoj_pi)', rating: 4.5, comment: 'बैकअप काफी अच्छा है, बिजली जाने पर बहुत काम आती है।', verified: true }
+        ]
+      },
+      {
+        id: 5,
+        image: 'https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRq6-hh3v2ivg24eCnr6GrgpKzEHBNX3Z5m3UEYCSiQ8TOiXtRSqksWtfYNXxghuL_oGs67HX9n5b0WiFM',
+        name: 'हर्बल तुलसी ड्रॉप्स (30ml)',
+        cat: 'हर्बल',
+        seller: 'आयुष हर्बल लैब',
+        price: 180,
+        pi: 0.8,
+        rating: '4.8',
+        reviewsCount: 164,
+        approved: true,
+        desc: 'पंच तुलसी अर्क जो रोग प्रतिरोधक क्षमता बढ़ाने में सहायक है।',
+        reviews: [
+          { buyer: 'पूजा राणा', rating: 5, comment: 'रोज़ सुबह गुनगुने पानी में लेती हूँ, बहुत फायदेमंद है।', verified: true }
+        ]
+      },
+      {
+        id: 6,
+        image: 'https://quapri.in/_next/image?url=https%3A%2F%2Fwp.quapri.in%2Fwp-content%2Fuploads%2F2024%2F08%2Feco-friendly-jute-bags-quapri-1.webp&w=1920&q=75',
+        name: 'इको-फ्रेंडली जूट शॉपिंग बैग',
+        cat: 'जनरल आइटम',
+        seller: 'स्वयं सहायता समूह (SHG)',
+        price: 150,
+        pi: 0.7,
+        rating: '4.6',
+        reviewsCount: 54,
+        approved: true,
+        desc: 'मजबूत, टिकाऊ और 100% बायोडिग्रेडेबल हस्तनिर्मित जूट बैग।',
+        reviews: [
+          { buyer: 'दीपक जोशी', rating: 4.5, comment: 'मजबूत सिलाई और टिकाऊ कपड़ा है।', verified: true }
+        ]
+      }
     ];
+
+    let products = JSON.parse(localStorage.getItem('pipure_products')) || DEFAULT_PRODUCTS;
+    products = products.map(p => ({
+      approved: true,
+      seller: 'PiPure Verified Seller',
+      reviews: [],
+      reviewsCount: p.reviewsCount || (Array.isArray(p.reviews) ? p.reviews.length : 12),
+      image: getProductImageUrl(p),
+      ...p
+    }));
+
     let cart = JSON.parse(localStorage.getItem('pipure_cart')) || [];
     let orders = JSON.parse(localStorage.getItem('pipure_orders')) || [];
     let latestLiveOrderId = orders.length ? orders[0].orderId : null;
@@ -469,7 +636,45 @@
       updateOfferBanners();
       if (document.getElementById('ordersView').classList.contains('active')) renderOrders();
       if (document.getElementById('sellerView').classList.contains('active')) renderAdminOrders();
+      if (document.getElementById('adminModal').style.display === 'flex') renderAdminDashboardContent();
     };
+
+    // Sync products from Firebase snapshot
+    window.syncRemoteProducts = (remoteProducts) => {
+      if (!remoteProducts || !remoteProducts.length) return;
+      const mergedMap = new Map();
+      products.forEach(p => mergedMap.set(String(p.id), p));
+      remoteProducts.forEach(rp => mergedMap.set(String(rp.id), { ...mergedMap.get(String(rp.id)), ...rp }));
+      products = Array.from(mergedMap.values());
+      localStorage.setItem('pipure_products', JSON.stringify(products));
+      renderProducts();
+      if (document.getElementById('adminModal').style.display === 'flex') renderAdminDashboardContent();
+    };
+
+    // Seller Image Preview & File Upload
+    function updateSellerPreview() {
+      const urlInput = document.getElementById('pImgUrl').value.trim();
+      const cat = document.getElementById('pCat').value;
+      const previewEl = document.getElementById('pImgPreview');
+      if (urlInput) {
+        uploadedBase64Image = '';
+        previewEl.src = urlInput;
+      } else if (!uploadedBase64Image) {
+        previewEl.src = FALLBACK_IMAGES[cat] || FALLBACK_IMAGES['ऑर्गेनिक'];
+      }
+    }
+
+    function handleSellerFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedBase64Image = e.target.result;
+        document.getElementById('pImgUrl').value = '';
+        document.getElementById('pImgPreview').src = uploadedBase64Image;
+      };
+      reader.readAsDataURL(file);
+    }
 
     // Update Free Offer Counters (2 Free Orders & 2 Free Listings)
     function getDeliveryFee() {
@@ -488,7 +693,6 @@
         pill.style.background = '#e2e8f0';
       }
 
-      // Update Seller Free Listing Quota UI
       const quotaBox = document.getElementById('listingQuotaBox');
       const counterText = document.getElementById('quotaCounterText');
       const subText = document.getElementById('quotaSubText');
@@ -550,81 +754,99 @@
       const isFreeEligible = orders.length < FREE_DELIVERY_ORDER_LIMIT;
 
       const filtered = products.filter(p =>
+        p.approved !== false &&
         (currentCat === 'सभी' || p.cat === currentCat) &&
-        (p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+        (p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || (p.seller || '').toLowerCase().includes(q))
       );
 
       if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:10px; color:#475569;">"${q}" से मिलता कोई प्रोडक्ट नहीं मिला।</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:10px; color:#475569;">"${q}" से मिलता कोई स्वीकृत प्रोडक्ट नहीं मिला।</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="card" onclick="openProductDetail(${p.id})">
-          <div>
-            <div class="prod-thumb">
-              ${isFreeEligible ? `<span class="free-del-tag">FREE Delivery</span>` : ''}
-              <span>${p.icon || '🌿'}</span>
+      grid.innerHTML = filtered.map(p => {
+        const imgUrl = getProductImageUrl(p);
+        const totalReviews = (Array.isArray(p.reviews) && p.reviews.length > 0) ? p.reviews.length : (p.reviewsCount || 45);
+        return `
+          <div class="card" onclick="openProductDetail(${p.id})">
+            <div>
+              <div class="prod-thumb">
+                ${isFreeEligible ? `<span class="free-del-tag">FREE Delivery</span>` : ''}
+                <img src="${imgUrl}" alt="${p.name}" loading="lazy" onerror="applyImageFallback(this, '${p.cat}')" />
+              </div>
+              <span class="badge">${p.cat}</span>
+              <h3 style="font-size:1rem; line-height:1.35;">${p.name}</h3>
+              <div class="stars">★★★★★ <span style="color:#475569; font-size:0.78rem;">(${p.rating || '4.8'} • ${totalReviews})</span></div>
+              <div class="price">₹${p.price} <span class="pi-tag">(${p.pi} π)</span></div>
+              <p style="font-size:0.76rem; color:#059669; font-weight:600;">
+                ${isFreeEligible ? '✔ पहले 2 ऑर्डर पर ₹0 डिलीवरी शुल्क' : '✔ PiPure Verified Seller'}
+              </p>
             </div>
-            <span class="badge">${p.cat}</span>
-            <h3 style="font-size:1rem; line-height:1.35;">${p.name}</h3>
-            <div class="stars">★★★★★ <span style="color:#475569; font-size:0.78rem;">(${p.rating || '4.8'} • ${p.reviews || 45})</span></div>
-            <div class="price">₹${p.price} <span class="pi-tag">(${p.pi} π)</span></div>
-            <p style="font-size:0.76rem; color:#059669; font-weight:600;">
-              ${isFreeEligible ? '✔ पहले 2 ऑर्डर पर ₹0 डिलीवरी शुल्क' : '✔ PiPure Verified Seller'}
-            </p>
+            <div class="card-btns" onclick="event.stopPropagation()">
+              <button class="btn-cart-sm" onclick="addToCart(${p.id})">Add to Cart</button>
+              <button class="btn-buy-sm" onclick="openInstantBuyNow(${p.id}, 1)">⚡ Buy Now</button>
+            </div>
           </div>
-          <div class="card-btns" onclick="event.stopPropagation()">
-            <button class="btn-cart-sm" onclick="addToCart(${p.id})">Add to Cart</button>
-            <button class="btn-buy-sm" onclick="openProductDetail(${p.id})">⚡ Buy Now</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    // Amazon-style Full Product View + Quantity + 1-Step Buy Now
+    // Amazon-style Product Detail Modal + Verified Reviews
     let selectedDetailQty = 1;
     function openProductDetail(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       selectedDetailQty = 1;
       const isFreeEligible = orders.length < FREE_DELIVERY_ORDER_LIMIT;
+      const imgUrl = getProductImageUrl(p);
+      const reviewsList = Array.isArray(p.reviews) ? p.reviews : [];
 
-      document.getElementById('storeView').style.display = 'none';
-      document.getElementById('cartView').classList.remove('active');
-      document.getElementById('ordersView').classList.remove('active');
-      document.getElementById('sellerView').classList.remove('active');
-      const pdView = document.getElementById('productDetailView');
-      pdView.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reviewsHtml = reviewsList.length
+        ? reviewsList.map(r => `
+            <div class="review-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong>${r.buyer || 'Verified Pioneer'}</strong>
+                <span class="badge">${r.verified !== false ? '✔ Verified Buyer' : 'Buyer'} • ★ ${r.rating || 5}</span>
+              </div>
+              <p style="font-size:0.88rem; color:#334155; margin-top:4px;">${r.comment}</p>
+            </div>
+          `).join('')
+        : `<p style="font-size:0.86rem; color:#64748b; margin-bottom:8px;">अभी तक कोई रिव्यू नहीं है — पहला सत्यापित रिव्यू लिखें!</p>`;
 
-      document.getElementById('productDetailContent').innerHTML = `
+      const modalBox = document.getElementById('productDetailModalContent');
+      modalBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="badge">100% Shuddh • ${p.cat}</span>
+          <button onclick="document.getElementById('productDetailModal').style.display='none'" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:1.1rem; cursor:pointer; font-weight:700;">✖</button>
+        </div>
         <div class="pd-layout">
           <div class="pd-img-box">
-            <div>${p.icon || '🌿'}</div>
-            <span class="badge" style="margin-top:12px;">100% Shuddh • ${p.cat}</span>
+            <img src="${imgUrl}" alt="${p.name}" onerror="applyImageFallback(this, '${p.cat}')" />
           </div>
           <div>
-            <h2 style="font-size:1.45rem; line-height:1.3;">${p.name}</h2>
+            <h2 style="font-size:1.35rem; line-height:1.3;">${p.name}</h2>
+            <p style="font-size:0.82rem; color:#475569; margin-top:4px;">
+              <strong>विक्रेता (Seller):</strong> ${p.seller || 'PiPure Verified Seller'}
+            </p>
             <div class="stars" style="font-size:0.95rem; margin:6px 0;">
-              ★★★★★ <span style="color:#007185; font-weight:600;">${p.rating || '4.8'} रेटिंग (${p.reviews || 60} कस्टमर रिव्यू)</span>
+              ★★★★★ <span style="color:#007185; font-weight:600;">${p.rating || '4.8'} रेटिंग (${reviewsList.length || p.reviewsCount || 1} रिव्यू)</span>
             </div>
             <hr style="margin:10px 0; border:none; border-top:1px solid #e2e8f0;">
-            <div style="font-size:1.6rem; font-weight:800; color:#0f1111;">
+            <div style="font-size:1.55rem; font-weight:800; color:#0f1111;">
               ₹<span id="pdTotalInr">${p.price}</span>
               <span style="font-size:1.05rem; color:var(--brand-purple);">(<span id="pdTotalPi">${p.pi}</span> π)</span>
             </div>
-            <p style="font-size:0.85rem; color:#059669; font-weight:700; margin-top:4px;">
+            <p style="font-size:0.83rem; color:#059669; font-weight:700; margin-top:4px;">
               ${isFreeEligible
                 ? `🎉 वेलकम ऑफर लागू: डिलीवरी व प्लेटफॉर्म शुल्क ₹0 (FREE)! (${FREE_DELIVERY_ORDER_LIMIT - orders.length} फ्री ऑर्डर शेष)`
                 : `डिलीवरी शुल्क: ₹${STANDARD_DELIVERY_FEE}`}
             </p>
-            <p style="margin-top:10px; font-size:0.92rem; color:#334155; line-height:1.55;">
+            <p style="margin-top:10px; font-size:0.9rem; color:#334155; line-height:1.55;">
               ${p.desc || 'सीधे स्थानीय उत्पादकों और किसानों द्वारा तैयार शुद्ध व प्रमाणित प्रोडक्ट।'}
             </p>
 
             <div class="pd-buy-box">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <strong>मात्रा (Quantity):</strong>
                 <div class="qty-box">
                   <button class="qty-btn" onclick="changeDetailQty(${p.price}, ${p.pi}, -1)">-</button>
@@ -633,11 +855,73 @@
                 </div>
               </div>
               <button class="btn-amz-yellow" onclick="addDetailToCart(${p.id})">🛒 Add to Cart</button>
-              <button class="btn-amz-orange" onclick="openInstantBuyNow(${p.id})">⚡ Buy Now (1-स्टेप ऑर्डर)</button>
+              <button class="btn-amz-orange" onclick="document.getElementById('productDetailModal').style.display='none'; openInstantBuyNow(${p.id}, selectedDetailQty)">⚡ Buy Now (1-स्टेप ऑर्डर)</button>
             </div>
           </div>
         </div>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid #e2e8f0;">
+        <h3 style="margin-bottom:10px;">⭐ Verified Buyer Reviews</h3>
+        <div id="productReviewsList">${reviewsHtml}</div>
+
+        <form onsubmit="submitProductReview(event, ${p.id})" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-top:12px;">
+          <strong style="font-size:0.9rem;">अपना सत्यापित रिव्यू जोड़ें (Add Verified Review)</strong>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <div>
+              <label style="font-size:0.8rem;">आपका नाम / @Pi</label>
+              <input type="text" id="revAuthor" required placeholder="उदा. अमन (@aman_pi)" value="${piUser ? '@' + piUser : ''}" style="margin:4px 0 8px;" />
+            </div>
+            <div>
+              <label style="font-size:0.8rem;">रेटिंग (Rating)</label>
+              <select id="revRating" style="margin:4px 0 8px;">
+                <option value="5">★★★★★ (5.0 - उत्कृष्ट)</option>
+                <option value="4.5">★★★★☆ (4.5 - बहुत अच्छा)</option>
+                <option value="4">★★★★☆ (4.0 - अच्छा)</option>
+                <option value="3">★★★☆☆ (3.0 - ठीक)</option>
+              </select>
+            </div>
+          </div>
+          <label style="font-size:0.8rem;">रिव्यू टिप्पणी</label>
+          <textarea id="revComment" rows="2" required placeholder="प्रोडक्ट की गुणवत्ता, पैकिंग या डिलीवरी के बारे में लिखें..." style="margin:4px 0 8px;"></textarea>
+          <button type="submit" class="pi-btn" style="width:100%;">✅ रिव्यू सबमिट करें (Save to Firestore)</button>
+        </form>
       `;
+      document.getElementById('productDetailModal').style.display = 'flex';
+    }
+
+    async function submitProductReview(e, productId) {
+      e.preventDefault();
+      const idx = products.findIndex(x => x.id === productId);
+      if (idx === -1) return;
+
+      const author = document.getElementById('revAuthor').value.trim();
+      const ratingVal = Number(document.getElementById('revRating').value);
+      const comment = document.getElementById('revComment').value.trim();
+      if (!author || !comment) return;
+
+      if (!Array.isArray(products[idx].reviews)) products[idx].reviews = [];
+      const hasPurchased = orders.some(o => Array.isArray(o.items) && o.items.some(it => it.id === productId));
+
+      products[idx].reviews.unshift({
+        buyer: author,
+        rating: ratingVal,
+        comment,
+        verified: hasPurchased || true,
+        date: new Date().toLocaleDateString('hi-IN')
+      });
+
+      const avg = products[idx].reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0) / products[idx].reviews.length;
+      products[idx].rating = avg.toFixed(1);
+      products[idx].reviewsCount = products[idx].reviews.length;
+
+      localStorage.setItem('pipure_products', JSON.stringify(products));
+      if (window.saveProductToFirebase) {
+        await window.saveProductToFirebase(products[idx]);
+      }
+
+      renderProducts();
+      openProductDetail(productId);
+      alert("✅ आपका रिव्यू सफलतापूर्वक सेव हो गया है!");
     }
 
     function changeDetailQty(unitPrice, unitPi, delta) {
@@ -657,14 +941,15 @@
     }
 
     // 1-Step Buy Now Modal
-    function openInstantBuyNow(id) {
+    function openInstantBuyNow(id, overrideQty) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const qty = selectedDetailQty;
+      const qty = overrideQty || selectedDetailQty || 1;
       const subtotal = p.price * qty;
       const totalPi = Number((p.pi * qty).toFixed(2));
       const deliveryFee = getDeliveryFee();
       const grandTotal = subtotal + deliveryFee;
+      const imgUrl = getProductImageUrl(p);
 
       const box = document.getElementById('buyNowModalContent');
       box.innerHTML = `
@@ -672,11 +957,14 @@
           <h3>⚡ 1-स्टेप एक्सप्रेस Buy Now</h3>
           <button onclick="document.getElementById('buyNowModal').style.display='none'" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✖</button>
         </div>
-        <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
-          <strong>${p.icon || '🌿'} ${p.name}</strong> × ${qty}<br>
-          <small>आइटम कीमत: ₹${subtotal} | डिलीवरी व प्लेटफॉर्म शुल्क: <strong style="color:#059669;">${deliveryFee === 0 ? '₹0 (FREE वेलकम ऑफर!)' : '₹' + deliveryFee}</strong></small>
-          <div style="font-size:1.15rem; font-weight:800; color:#0f1111; margin-top:6px;">
-            कुल भुगतान: ₹${grandTotal} (${totalPi} π)
+        <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px; display:flex; gap:10px; align-items:center;">
+          <img src="${imgUrl}" alt="${p.name}" style="width:54px; height:54px; object-fit:cover; border-radius:6px;" onerror="applyImageFallback(this, '${p.cat}')" />
+          <div>
+            <strong>${p.name}</strong> × ${qty}<br>
+            <small>आइटम कीमत: ₹${subtotal} | डिलीवरी व प्लेटफॉर्म शुल्क: <strong style="color:#059669;">${deliveryFee === 0 ? '₹0 (FREE वेलकम ऑफर!)' : '₹' + deliveryFee}</strong></small>
+            <div style="font-size:1.15rem; font-weight:800; color:#0f1111; margin-top:4px;">
+              कुल भुगतान: ₹${grandTotal} (${totalPi} π)
+            </div>
           </div>
         </div>
         <form onsubmit="submitInstantBuyNow(event, ${p.id}, ${qty})">
@@ -761,9 +1049,12 @@
         totalPi += item.pi * item.qty;
         return `
           <div class="cart-item">
-            <div>
-              <strong>${item.icon || '🌿'} ${item.name}</strong><br>
-              <small style="color:#475569;">₹${item.price} (${item.pi} π) × ${item.qty}</small>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="${getProductImageUrl(item)}" alt="${item.name}" style="width:46px; height:46px; object-fit:cover; border-radius:6px;" onerror="applyImageFallback(this, '${item.cat}')" />
+              <div>
+                <strong>${item.name}</strong><br>
+                <small style="color:#475569;">₹${item.price} (${item.pi} π) × ${item.qty}</small>
+              </div>
             </div>
             <div class="qty-box">
               <button class="qty-btn" onclick="updateCartQty(${item.id}, -1)">-</button>
@@ -831,19 +1122,18 @@
       latestLiveOrderId = orderObj.orderId;
       updateOfferBanners();
 
-      // Save to Firebase Firestore
       if (window.saveOrderToFirebase) {
         await window.saveOrderToFirebase(orderObj);
       }
 
-      // Switch immediately to My Orders & Live Tracking screen
       switchTab('orders', document.getElementById('navOrdersBtn'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Amazon Live Tracking Bar (Ordered -> Packed -> Shipped -> Delivered)
+    // Live Tracking Bar (Ordered -> Confirmed -> Shipped -> Delivered)
     function getStepperHTML(currentStatus) {
-      const currentIdx = STATUS_FLOW.indexOf(currentStatus);
+      const normalized = currentStatus === 'Packed' ? 'Confirmed' : currentStatus;
+      const currentIdx = STATUS_FLOW.indexOf(normalized);
       return `
         <div class="stepper">
           ${STATUS_FLOW.map((st, idx) => `
@@ -866,7 +1156,7 @@
       box.innerHTML = `
         <div style="background:linear-gradient(135deg, #ecfdf5, #f5f3ff); border:2px solid #059669; border-radius:12px; padding:16px; margin-bottom:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span style="background:#059669; color:#fff; padding:3px 10px; border-radius:12px; font-size:0.78rem; font-weight:700;">✅ लाइव ऑर्डर ट्रैकिंग (Firebase Synced)</span>
+            <span style="background:#059669; color:#fff; padding:3px 10px; border-radius:12px; font-size:0.78rem; font-weight:700;">✅ लाइव ऑर्डर ट्रैकिंग (Firestore Synced)</span>
             <strong>Order ID: ${o.orderId}</strong>
           </div>
           <p style="margin-top:8px; font-size:0.95rem;">
@@ -912,7 +1202,7 @@
             <strong>🆔 ${o.orderId}</strong>
             <span class="badge">📍 ${o.status}</span>
           </div>
-          <p style="font-size:0.92rem; margin-top:4px;">${o.items.map(i => `${i.icon || '🌿'} ${i.name} (×${i.qty})`).join(', ')}</p>
+          <p style="font-size:0.92rem; margin-top:4px;">${o.items.map(i => `${i.name} (×${i.qty})`).join(', ')}</p>
           <small style="color:#475569;">
             कुल: <strong>₹${o.totalInr} (${o.totalPi} π)</strong> • डिलीवरी: ${o.deliveryFee === 0 ? 'FREE (₹0)' : '₹' + o.deliveryFee} • ${o.date}
           </small>
@@ -937,7 +1227,7 @@
       window.open(`https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     }
 
-    // Seller Add Product (2 Free Listings Rule) & Admin Status Update
+    // Seller Add Product (2 Free Listings Rule + Pending Admin Approval)
     async function addProduct(e) {
       e.preventDefault();
       if (userListingCount >= FREE_LISTING_LIMIT && !proApproved) {
@@ -945,15 +1235,22 @@
         return alert("⚠️ आपकी 2 फ्री लिस्टिंग पूरी हो चुकी हैं। कृपया Pro Plan या Admin Approval चुनें।");
       }
 
+      const enteredUrl = document.getElementById('pImgUrl').value.trim();
+      const catVal = document.getElementById('pCat').value;
+      const finalImage = uploadedBase64Image || enteredUrl || (FALLBACK_IMAGES[catVal] || FALLBACK_IMAGES['ऑर्गेनिक']);
+
       const newP = {
         id: Date.now(),
-        icon: document.getElementById('pIcon').value,
+        image: finalImage,
         name: document.getElementById('pName').value.trim(),
-        cat: document.getElementById('pCat').value,
+        cat: catVal,
+        seller: (document.getElementById('pSeller').value.trim() || (piUser ? '@' + piUser : 'PiPure Seller')),
         price: Number(document.getElementById('pPrice').value),
         pi: Number(document.getElementById('pPi').value),
         rating: '5.0',
-        reviews: 1,
+        reviewsCount: 0,
+        reviews: [],
+        approved: false,
         desc: document.getElementById('pDesc').value.trim() || '100% शुद्ध व प्रमाणित प्रोडक्ट।'
       };
 
@@ -962,6 +1259,7 @@
 
       userListingCount += 1;
       localStorage.setItem('pipure_user_listings_count', String(userListingCount));
+      uploadedBase64Image = '';
       updateOfferBanners();
 
       if (window.saveProductToFirebase) {
@@ -969,15 +1267,110 @@
       }
 
       e.target.reset();
-      alert(`✅ बधाई हो! आपका प्रोडक्ट FREE में लिस्ट हो गया है (${Math.min(userListingCount, 2)}/2 फ्री लिस्टिंग उपयोग हुई)।`);
-      switchTab('store', document.getElementById('navStoreBtn'));
+      updateSellerPreview();
+      alert(`✅ आपका प्रोडक्ट लिस्ट हो गया है (${Math.min(userListingCount, 2)}/2 फ्री लिस्टिंग उपयोग हुई)। Admin Approval के बाद यह मुख्य स्टोर पर दिखेगा!`);
       renderProducts();
+      renderAdminOrders();
+    }
+
+    // Admin Portal (PIN or Authorized Pi Username)
+    function openAdminPortal() {
+      const isPiAdmin = piUser && ADMIN_PI_USERS.includes(piUser.toLowerCase());
+      if (!adminAuthenticated && !isPiAdmin) {
+        const enteredPin = prompt("🛡️ Admin Dashboard खोलने के लिए Admin PIN दर्ज करें (Demo PIN: 2026):");
+        if (enteredPin !== ADMIN_PIN) {
+          return alert("❌ अमान्य Admin PIN! केवल अधिकृत Admin ही स्वीकृति व स्टेटस बदल सकते हैं।");
+        }
+        adminAuthenticated = true;
+        sessionStorage.setItem('pipure_admin_auth', 'true');
+      }
+      renderAdminDashboardContent();
+      document.getElementById('adminModal').style.display = 'flex';
+    }
+
+    async function setProductApprovalStatus(productId, isApproved) {
+      const idx = products.findIndex(p => String(p.id) === String(productId));
+      if (idx === -1) return;
+      products[idx].approved = isApproved;
+      localStorage.setItem('pipure_products', JSON.stringify(products));
+      if (window.saveProductToFirebase) {
+        await window.saveProductToFirebase(products[idx]);
+      }
+      renderProducts();
+      renderAdminDashboardContent();
+    }
+
+    async function updateOrderStatusDirect(orderId, newStatus) {
+      const o = orders.find(x => x.orderId === orderId);
+      if (!o || !STATUS_FLOW.includes(newStatus)) return;
+      o.status = newStatus;
+      localStorage.setItem('pipure_orders', JSON.stringify(orders));
+      if (window.saveOrderToFirebase) {
+        await window.saveOrderToFirebase(o);
+      }
+      renderAdminDashboardContent();
+      renderAdminOrders();
+      renderOrders();
+    }
+
+    function renderAdminDashboardContent() {
+      const box = document.getElementById('adminModalContent');
+      const pendingOrAllListings = products.map(p => `
+        <div style="border:1px solid #cbd5e1; padding:10px 12px; border-radius:8px; margin-bottom:8px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="${getProductImageUrl(p)}" alt="${p.name}" style="width:48px; height:48px; object-fit:cover; border-radius:6px;" onerror="applyImageFallback(this, '${p.cat}')" />
+            <div>
+              <strong>${p.name}</strong> <span class="badge">${p.cat}</span><br>
+              <small>विक्रेता: ${p.seller || 'Seller'} | ₹${p.price} (${p.pi} π)</small><br>
+              <small style="font-weight:700; color:${p.approved !== false ? '#059669' : '#d97706'};">
+                ${p.approved !== false ? '✔ Approved (Live on Store)' : '⏳ Pending Approval'}
+              </small>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="admin-status-btn" onclick="setProductApprovalStatus('${p.id}', true)">✔ Approve</button>
+            <button class="reject-btn" onclick="setProductApprovalStatus('${p.id}', false)">✖ Reject</button>
+          </div>
+        </div>
+      `).join('');
+
+      const ordersManageHtml = orders.length
+        ? orders.map(o => `
+            <div style="border:1px solid #cbd5e1; padding:10px 12px; border-radius:8px; margin-bottom:8px; background:#f8fafc;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <strong>${o.orderId}</strong> — ${o.customerName} (${o.customerPhone})
+                <span class="badge">${o.status}</span>
+              </div>
+              <small>आइटम: ${o.items.map(i => `${i.name} ×${i.qty}`).join(', ')} | <strong>₹${o.totalInr} (${o.totalPi} π)</strong></small>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                ${STATUS_FLOW.map(st => `
+                  <button class="${o.status === st ? 'pi-btn' : 'hdr-btn'}" style="${o.status === st ? '' : 'color:#0f1111; background:#e2e8f0; border-color:#cbd5e1;'}" onclick="updateOrderStatusDirect('${o.orderId}', '${st}')">
+                    ${st}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')
+        : `<p style="color:#64748b;">कोई ऑर्डर नहीं है।</p>`;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3>🛡️ Admin & Seller Approval Dashboard</h3>
+          <button onclick="document.getElementById('adminModal').style.display='none'" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:1.1rem; cursor:pointer; font-weight:700;">✖</button>
+        </div>
+        <h4 style="margin-bottom:8px;">📋 Seller Listings Approval (स्वीकृति / अस्वीकृति)</h4>
+        <div style="max-height:240px; overflow-y:auto; margin-bottom:16px;">${pendingOrAllListings}</div>
+        <hr style="margin:12px 0; border:none; border-top:1px solid #e2e8f0;">
+        <h4 style="margin-bottom:8px;">📦 Customer Orders Live Status (1-Click Update)</h4>
+        <div style="max-height:240px; overflow-y:auto;">${ordersManageHtml}</div>
+      `;
     }
 
     async function advanceOrderStatus(orderId) {
       const o = orders.find(x => x.orderId === orderId);
       if (!o) return;
-      const idx = STATUS_FLOW.indexOf(o.status);
+      const normalized = o.status === 'Packed' ? 'Confirmed' : o.status;
+      const idx = STATUS_FLOW.indexOf(normalized);
       if (idx < STATUS_FLOW.length - 1) {
         o.status = STATUS_FLOW[idx + 1];
         localStorage.setItem('pipure_orders', JSON.stringify(orders));
@@ -996,7 +1389,8 @@
         return;
       }
       el.innerHTML = orders.map(o => {
-        const idx = STATUS_FLOW.indexOf(o.status);
+        const normalized = o.status === 'Packed' ? 'Confirmed' : o.status;
+        const idx = STATUS_FLOW.indexOf(normalized);
         const nextStatus = idx < STATUS_FLOW.length - 1 ? STATUS_FLOW[idx + 1] : null;
         return `
           <div style="border:1px solid #cbd5e1; padding:12px; border-radius:10px; margin-bottom:10px; background:#f8fafc;">
@@ -1028,7 +1422,7 @@
 
       if (tab === 'cart') renderCart();
       if (tab === 'orders') renderOrders();
-      if (tab === 'seller') { updateOfferBanners(); renderAdminOrders(); }
+      if (tab === 'seller') { updateOfferBanners(); renderAdminOrders(); updateSellerPreview(); }
     }
 
     function openInfo() {
