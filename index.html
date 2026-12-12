@@ -1,222 +1,672 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pioneer Pure Market | शुद्ध और ऑर्गेनिक बाज़ार</title>
+  <title>Pioneer Pure Market | शुद्ध और ऑर्गेनिक बाज़ार (P2P Store)</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-    body { background: #eaeded; color: #111; }
-    header { background: #131921; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.2rem; font-weight: bold; color: #febd69; }
-    .logo span { display: block; font-size: 0.75rem; color: #ddd; font-weight: normal; }
-    .btn-sell { background: #febd69; color: #111; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
-    .sub-nav { background: #232f3e; color: #fff; padding: 8px 16px; display: flex; gap: 10px; overflow-x: auto; font-size: 0.85rem; }
-    .sub-nav button { background: transparent; border: 1px solid #555; color: #fff; padding: 4px 10px; border-radius: 15px; cursor: pointer; white-space: nowrap; }
-    .sub-nav button.active { background: #febd69; color: #111; border-color: #febd69; font-weight: bold; }
-    .container { max-width: 1100px; margin: 16px auto; padding: 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 190px; object-fit: cover; background: #f7f7f7; }
-    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .cat-badge { font-size: 0.72rem; background: #e7f4e4; color: #1b5e20; padding: 2px 8px; border-radius: 4px; align-self: flex-start; margin-bottom: 6px; font-weight: 600; }
-    .title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; color: #0f1111; }
-    .seller { font-size: 0.8rem; color: #565959; margin-bottom: 8px; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-    .price { font-size: 1.15rem; font-weight: bold; color: #b12704; }
-    .pi-tag { font-size: 0.8rem; color: #5b2c6f; font-weight: bold; }
-    .btn-buy { width: 100%; background: #ffd814; border: 1px solid #fcd200; padding: 8px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .btn-buy:hover { background: #f7ca00; }
-    /* Seller Listing Modal */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 14px; }
-    .modal-box { background: #fff; width: 100%; max-width: 440px; border-radius: 10px; padding: 18px; max-height: 90vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 12px; }
-    .modal-header h3 { font-size: 1.05rem; color: #131921; }
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #f57c00;
+      --gold: #ffd814;
+      --gold-hover: #f7ca00;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg); color: var(--text-dark); padding-bottom: 50px; }
+
+    /* Top Header & Welcome Logo */
+    header {
+      background: linear-gradient(135deg, #131921 0%, #1b5e20 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .welcome-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #f57c00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(245, 124, 0, 0.5);
+      flex-shrink: 0;
+    }
+    .welcome-logo span.leaf { font-size: 18px; line-height: 1; }
+    .welcome-logo span.w-text {
+      background: #1b5e20;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title h1 { font-size: 1.35rem; color: #ff9900; letter-spacing: 0.3px; }
+    .brand-title p { font-size: 0.8rem; color: #e5e7eb; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-sell {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn-sell:hover { background: #e65100; }
+    .btn-orders {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Welcome Strip */
+    .welcome-banner {
+      background: linear-gradient(90deg, #e8f5e9, #fff3e0);
+      border-bottom: 1px solid #d1d5db;
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    /* Search & Category Bar */
+    .nav-bar {
+      background: #232f3e;
+      padding: 10px 20px;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box {
+      display: flex;
+      width: 100%;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px 0 0 6px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box button {
+      background: #febd69;
+      border: none;
+      padding: 0 18px;
+      border-radius: 0 6px 6px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .cat-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid transparent;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .cat-btn:hover { border-color: #fff; }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+
+    /* Highlight Portal Banner for Millets & Maize */
+    .portal-highlight {
+      background: #fff;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .portal-highlight h2 { font-size: 1.05rem; color: var(--primary); }
+    .portal-highlight p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+      border: 1px solid #e5e7eb;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #f9fafb;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+      margin-bottom: 6px;
+    }
+    .badge.millets { background: #fff3e0; color: #e65100; }
+    .badge.electronics { background: #e0f2fe; color: #0369a1; }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .card-desc { font-size: 0.82rem; color: #4b5563; margin-bottom: 8px; line-height: 1.35; }
+    .seller-info { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .price-inr { font-size: 1.15rem; font-weight: 800; color: #b12704; }
+    .price-pi { font-size: 0.9rem; font-weight: 700; color: var(--primary); background: #f0fdf4; padding: 2px 8px; border-radius: 6px; }
+    .btn-buy {
+      width: 100%;
+      background: var(--gold);
+      border: 1px solid #fcd200;
+      color: #111;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-buy:hover { background: var(--gold-hover); }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
     .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; }
-    .btn-submit { width: 100%; background: #131921; color: #febd69; border: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer; margin-top: 6px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .order-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f9fafb;
+    }
+    .status-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">
-    Pioneer Pure Market
-    <span>शुद्ध और ऑर्गेनिक बाज़ार (P2P Store)</span>
-  </div>
-  <button class="btn-sell" onclick="toggleModal(true)">+ List Product / अपना प्रोडक्ट यहां बेचें</button>
-</header>
-
-<div class="sub-nav" id="categoryBar">
-  <button class="active" onclick="filterCategory('All', this)">All / सभी</button>
-  <button onclick="filterCategory('Herbal', this)">Herbal / हर्बल</button>
-  <button onclick="filterCategory('Organic', this)">Organic / ऑर्गेनिक</button>
-  <button onclick="filterCategory('General', this)">General / जनरल</button>
-  <button onclick="filterCategory('Electronics', this)">Electronics / इलेक्ट्रॉनिक</button>
-</div>
-
-<div class="container">
-  <div class="grid" id="productGrid"></div>
-</div>
-
-<!-- Product Listing Modal (Seller Portal) -->
-<div class="modal" id="sellModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>List Your Product / अपना प्रोडक्ट यहां बेचें</h3>
-      <button class="close-btn" onclick="toggleModal(false)">&times;</button>
-    </div>
-    <form id="listingForm" onsubmit="addProduct(event)">
-      <div class="form-group">
-        <label>Product Name (English + Hindi) / प्रोडक्ट का नाम</label>
-        <input type="text" id="pName" placeholder="e.g. Pure Mountain Honey / शुद्ध पहाड़ी शहद" required />
-      </div>
-      <div class="form-group">
-        <label>Category / कैटेगरी चुनें</label>
-        <select id="pCategory">
-          <option value="Herbal">Herbal / हर्बल</option>
-          <option value="Organic">Organic / ऑर्गेनिक</option>
-          <option value="General">General / जनरल आइटम</option>
-          <option value="Electronics">Electronics / इलेक्ट्रॉनिक</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Price (₹ INR) & Pi Value / कीमत</label>
-        <div style="display:flex; gap:8px;">
-          <input type="number" id="pPrice" placeholder="₹ 450" required />
-          <input type="number" step="0.01" id="pPi" placeholder="Pi (e.g. 1.5)" required />
+  <!-- Header with Welcome Logo -->
+  <header>
+    <div class="header-top">
+      <div class="brand-box">
+        <div class="welcome-logo" title="Welcome to Pioneer Pure Market">
+          <span class="leaf">🌿</span>
+          <span class="w-text">WELCOME</span>
+        </div>
+        <div class="brand-title">
+          <h1>Pioneer Pure Market</h1>
+          <p>शुद्ध, ऑर्गेनिक, हर्बल, मोटा अनाज व इलेक्ट्रॉनिक्स (P2P Store)</p>
         </div>
       </div>
-      <div class="form-group">
-        <label>Seller Name / विक्रेता का नाम</label>
-        <input type="text" id="pSeller" placeholder="Your Name / दुकान का नाम" required />
+      <div class="header-actions">
+        <button class="btn-orders" onclick="openOrdersModal()">📦 मेरे ऑर्डर (<span id="orderCount">0</span>)</button>
+        <button class="btn-sell" onclick="openSellerModal()">+ नया प्रोडक्ट जोड़ें (Seller Portal)</button>
       </div>
-      <div class="form-group">
-        <label>Upload Real Photo / असली फोटो चुनें (या नीचे लिंक डालें)</label>
-        <input type="file" id="pImageFile" accept="image/*" />
-      </div>
-      <div class="form-group">
-        <label>Or Image URL / फोटो का सीधा लिंक (Optional)</label>
-        <input type="url" id="pImageUrl" placeholder="https://example.com/honey.jpg" />
-      </div>
-      <button type="submit" class="btn-submit">Publish Live / अभी लिस्ट करें</button>
-    </form>
+    </div>
+  </header>
+
+  <div class="welcome-banner">
+    🙏 स्वागत है! सीधे किसानों और विक्रेताओं से शुद्ध पहाड़ी उत्पाद, मोटा अनाज (मक्का, कोदरा) और सोलर उत्पाद खरीदें व Pi से भुगतान करें।
   </div>
-</div>
 
-<script>
-  // Initial Real-Photo Bilingual Products
-  const defaultProducts = [
-    {
-      name: "Pure Himalayan Mountain Honey / शुद्ध पहाड़ी शहद (500g)",
-      category: "Herbal",
-      price: 499,
-      pi: 1.5,
-      seller: "Kangra Herbal Farm",
-      image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      name: "Organic Pahadi Haldi Powder / शुद्ध पहाड़ी हल्दी (250g)",
-      category: "Organic",
-      price: 220,
-      pi: 0.7,
-      seller: "Baijnath Organic Store",
-      image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      name: "Pure Desi Cow Ghee / शुद्ध देसी गाय का घी (500ml)",
-      category: "Organic",
-      price: 650,
-      pi: 2.0,
-      seller: "Himachal Dairy P2P",
-      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
-    }
-  ];
+  <!-- Search & Categories -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="शहद, हल्दी, मक्का, मोटा अनाज, सोलर टॉर्च, घी खोजें..." onkeyup="renderProducts()" />
+        <button onclick="renderProducts()">खोजें</button>
+      </div>
+      <div class="categories" id="categoryBar">
+        <button class="cat-btn active" onclick="filterCategory('All', this)">All / सभी</button>
+        <button class="cat-btn" onclick="filterCategory('Herbal', this)">Herbal / हर्बल</button>
+        <button class="cat-btn" onclick="filterCategory('Organic', this)">Organic / ऑर्गेनिक</button>
+        <button class="cat-btn" onclick="filterCategory('Millets', this)">🌾 Millets & Maize / मोटा अनाज व मक्का</button>
+        <button class="cat-btn" onclick="filterCategory('Electronics', this)">🔦 Electronics / इलेक्ट्रॉनिक्स</button>
+        <button class="cat-btn" onclick="filterCategory('General', this)">General / जनरल</button>
+      </div>
+    </div>
+  </div>
 
-  let products = JSON.parse(localStorage.getItem("ppm_products")) || defaultProducts;
-  let currentFilter = "All";
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Dedicated Millets & Maize Portal Banner -->
+    <div class="portal-highlight">
+      <div>
+        <h2>🌾 मोटा अनाज और पहाड़ी मक्का विशेष पोर्टल (Millets & Maize Portal)</h2>
+        <p>पहाड़ी मक्का का आटा, कोदरा (Finger Millet), कंगनी, बाजरा और ज्वार सीधे लिस्ट करें या खरीदें।</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-sell" style="background:#1b5e20;" onclick="filterCategoryByName('Millets')">मोटा अनाज देखें</button>
+        <button class="btn-sell" onclick="openSellerModal('Millets')">+ मोटा अनाज / मक्का बेचें</button>
+      </div>
+    </div>
 
-  function renderProducts() {
-    const grid = document.getElementById("productGrid");
-    grid.innerHTML = "";
-    const filtered = currentFilter === "All" ? products : products.filter(p => p.category === currentFilter);
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid"></div>
+  </div>
 
-    filtered.forEach((item, index) => {
-      grid.innerHTML += `
-        <div class="card">
-          <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'"/>
-          <div class="card-body">
-            <div>
-              <span class="cat-badge">${item.category}</span>
-              <div class="title">${item.name}</div>
-              <div class="seller">Seller / विक्रेता: ${item.seller}</div>
-            </div>
-            <div>
-              <div class="price-row">
-                <span class="price">₹${item.price}</span>
-                <span class="pi-tag">π ${item.pi} Pi</span>
-              </div>
-              <button class="btn-buy" onclick="buyProduct('${item.name}', ${item.pi})">Buy Now / अभी खरीदें</button>
-            </div>
+  <!-- Seller Portal Modal -->
+  <div class="modal" id="sellerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🛒 विक्रेता पोर्टल: नया प्रोडक्ट लिस्ट करें</h3>
+        <button class="close-btn" onclick="closeModal('sellerModal')">&times;</button>
+      </div>
+      <form id="productForm" onsubmit="addProduct(event)">
+        <div class="form-group">
+          <label>प्रोडक्ट का नाम (हिंदी व अंग्रेजी में)</label>
+          <input type="text" id="pName" placeholder="उदा: शुद्ध पहाड़ी मक्का आटा / Maize Flour (1kg)" required />
+        </div>
+        <div class="form-group">
+          <label>कैटेगरी चुनें (Portal Category)</label>
+          <select id="pCategory" required>
+            <option value="Herbal">Herbal / हर्बल</option>
+            <option value="Organic">Organic / ऑर्गेनिक</option>
+            <option value="Millets">Millets & Maize / मोटा अनाज व मक्का</option>
+            <option value="Electronics">Electronics / इलेक्ट्रॉनिक्स (Solar/LED)</option>
+            <option value="General">General / जनरल आइटम</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>विक्रेता / फार्म का नाम</label>
+          <input type="text" id="pSeller" placeholder="उदा: Kangra Organic Farmers" required />
+        </div>
+        <div class="form-group" style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label>कीमत (₹ INR में)</label>
+            <input type="number" id="pPriceInr" placeholder="150" required />
+          </div>
+          <div style="flex:1;">
+            <label>कीमत (π Pi में)</label>
+            <input type="number" step="0.01" id="pPricePi" placeholder="0.5" required />
           </div>
         </div>
-      `;
-    });
-  }
+        <div class="form-group">
+          <label>प्रोडक्ट फोटो URL (या खाली छोड़ें तो डिफ़ॉल्ट फोटो लगेगी)</label>
+          <input type="url" id="pImage" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>प्रोडक्ट विवरण (Details)</label>
+          <textarea id="pDesc" rows="2" placeholder="100% शुद्ध और प्राकृतिक उत्पाद..."></textarea>
+        </div>
+        <button type="submit" class="btn-buy">✅ प्रोडक्ट लाइव करें (Publish)</button>
+      </form>
+    </div>
+  </div>
 
-  function filterCategory(cat, btn) {
-    currentFilter = cat;
-    document.querySelectorAll("#categoryBar button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProducts();
-  }
+  <!-- Orders Tracking Modal -->
+  <div class="modal" id="ordersModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📦 आपके ऑर्डर और ट्रैकिंग</h3>
+        <button class="close-btn" onclick="closeModal('ordersModal')">&times;</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
 
-  function toggleModal(show) {
-    document.getElementById("sellModal").style.display = show ? "flex" : "none";
-  }
+  <script>
+    // Initialize Pi SDK safely
+    try {
+      if (window.Pi) {
+        Pi.init({ version: "2.0", sandbox: true });
+      }
+    } catch (e) { console.log("Pi SDK init info:", e); }
 
-  function addProduct(e) {
-    e.preventDefault();
-    const name = document.getElementById("pName").value.trim();
-    const category = document.getElementById("pCategory").value;
-    const price = document.getElementById("pPrice").value;
-    const pi = document.getElementById("pPi").value;
-    const seller = document.getElementById("pSeller").value.trim();
-    const fileInput = document.getElementById("pImageFile").files[0];
-    const urlInput = document.getElementById("pImageUrl").value.trim();
+    // Default Complete Product Catalog (Restored Old Items + New Millets & Maize Items)
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "Pure Himalayan Mountain Honey / शुद्ध पहाड़ी शहद (500g)",
+        category: "Herbal",
+        seller: "Kangra Herbal Farm",
+        priceInr: 499,
+        pricePi: 1.5,
+        desc: "100% कच्चा और बिना मिलावट का शुद्ध पहाड़ी जंगली शहद।",
+        image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Organic Pahadi Haldi Powder / शुद्ध पहाड़ी हल्दी (250g)",
+        category: "Organic",
+        seller: "Baijnath Organic Store",
+        priceInr: 220,
+        pricePi: 0.7,
+        desc: "उच्च करक्यूमिन युक्त प्राकृतिक जैविक पहाड़ी हल्दी पाउडर।",
+        image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Solar Rechargeable LED Torch / सोलर टॉर्च लाइट",
+        category: "Electronics",
+        seller: "SS Energy Solar Store",
+        priceInr: 550,
+        pricePi: 1.8,
+        desc: "तेज रोशनी वाली हैवी-ड्यूटी सोलर और AC चार्जिंग टॉर्च लाइट।",
+        image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Pahadi Makka Atta / शुद्ध पहाड़ी मक्का आटा (1kg)",
+        category: "Millets",
+        seller: "Dhauladhar Grain Cooperative",
+        priceInr: 120,
+        pricePi: 0.4,
+        desc: "पारंपरिक घराट पर पिसा हुआ ताज़ा और पौष्टिक पहाड़ी मक्का आटा।",
+        image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Organic Ragi & Kodo Millet / कोदरा व रागी मोटा अनाज (1kg)",
+        category: "Millets",
+        seller: "Himachal Millet Hub",
+        priceInr: 160,
+        pricePi: 0.55,
+        desc: "कैल्शियम और फाइबर से भरपूर शुद्ध ऑर्गेनिक मोटा अनाज (श्री अन्न)।",
+        image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Pure Desi Cow Ghee / शुद्ध देसी गाय का घी (500ml)",
+        category: "Organic",
+        seller: "Kudail Dairy Farm",
+        priceInr: 750,
+        pricePi: 2.4,
+        desc: "पारंपरिक बिलोना विधि से तैयार शुद्ध देसी गाय का दानेदार घी।",
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Herbal Panch Tulsi Drops / हर्बल तुलसी ड्रॉप्स (30ml)",
+        category: "Herbal",
+        seller: "Kangra Herbal Farm",
+        priceInr: 180,
+        pricePi: 0.6,
+        desc: "पांच प्रकार की तुलसी के अर्क से तैयार इम्यूनिटी बूस्टर।",
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Eco-Friendly Jute Carry Bag / इको-फ्रेंडली जूट बैग",
+        category: "General",
+        seller: "Himachal Craft Store",
+        priceInr: 150,
+        pricePi: 0.5,
+        desc: "मजबूत और टिकाऊ मल्टीपर्पस जूट शॉपिंग बैग।",
+        image: "https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
 
-    const saveItem = (imgSrc) => {
-      products.unshift({ name, category, price, pi, seller, image: imgSrc });
-      localStorage.setItem("ppm_products", JSON.stringify(products));
-      document.getElementById("listingForm").reset();
-      toggleModal(false);
+    // Load from localStorage or reset to defaultProducts
+    let products = JSON.parse(localStorage.getItem("ppm_products_v2")) || defaultProducts;
+    let orders = JSON.parse(localStorage.getItem("ppm_orders_v2")) || [];
+    let currentCategory = "All";
+
+    function saveData() {
+      localStorage.setItem("ppm_products_v2", JSON.stringify(products));
+      localStorage.setItem("ppm_orders_v2", JSON.stringify(orders));
+      document.getElementById("orderCount").innerText = orders.length;
+    }
+
+    function filterCategory(cat, btnElement) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
       renderProducts();
-      alert("Product Listed Successfully! / आपका प्रोडक्ट लाइव हो गया है!");
-    };
-
-    if (fileInput) {
-      const reader = new FileReader();
-      reader.onload = () => saveItem(reader.result);
-      reader.readAsDataURL(fileInput);
-    } else {
-      saveItem(urlInput || "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80");
     }
-  }
 
-  function buyProduct(name, piAmount) {
-    if (window.Pi) {
-      Pi.init({ version: "2.0", sandbox: true });
-      alert(`Pi Payment Initiated for ${name} (${piAmount} Pi)`);
-    } else {
-      alert(`Order Selected: ${name} (${piAmount} Pi). Open in Pi Browser to pay with Pi!`);
+    function filterCategoryByName(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.classList.remove("active");
+        if (b.innerText.includes(cat)) b.classList.add("active");
+      });
+      renderProducts();
     }
-  }
 
-  renderProducts();
-</script>
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchText = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.seller.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">कोई प्रोडक्ट नहीं मिला। नया प्रोडक्ट जोड़ने के लिए ऊपर "+ नया प्रोडक्ट जोड़ें" पर क्लिक करें।</p>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const badgeClass = p.category === "Millets" ? "millets" : (p.category === "Electronics" ? "electronics" : "");
+        const catLabel = p.category === "Millets" ? "Millets & Maize / मोटा अनाज" : p.category;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x250?text=Pioneer+Pure+Market'" />
+          <div class="card-body">
+            <span class="badge ${badgeClass}">${catLabel}</span>
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="seller-info">Seller / विक्रेता: <strong>${p.seller}</strong></div>
+            <div class="price-row">
+              <span class="price-inr">₹${p.priceInr}</span>
+              <span class="price-pi">π ${p.pricePi} Pi</span>
+            </div>
+            <button class="btn-buy" onclick="placeOrder(${p.id})">Buy Now / अभी खरीदें</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openSellerModal(defaultCat = "Herbal") {
+      document.getElementById("pCategory").value = defaultCat;
+      document.getElementById("sellerModal").style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const cat = document.getElementById("pCategory").value;
+      const customImg = document.getElementById("pImage").value.trim();
+      const fallbackImages = {
+        Herbal: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80",
+        Organic: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=600&q=80",
+        Millets: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80",
+        Electronics: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80",
+        General: "https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=600&q=80"
+      };
+
+      const newProd = {
+        id: Date.now(),
+        name: document.getElementById("pName").value.trim(),
+        category: cat,
+        seller: document.getElementById("pSeller").value.trim(),
+        priceInr: Number(document.getElementById("pPriceInr").value),
+        pricePi: Number(document.getElementById("pPricePi").value),
+        desc: document.getElementById("pDesc").value.trim() || "शुद्ध व प्रमाणित P2P मार्केट उत्पाद।",
+        image: customImg || fallbackImages[cat]
+      };
+
+      products.unshift(newProd);
+      saveData();
+      document.getElementById("productForm").reset();
+      closeModal("sellerModal");
+      renderProducts();
+      alert("✅ आपका प्रोडक्ट सफलतापूर्वक पोर्टल पर लाइव हो गया है!");
+    }
+
+    function placeOrder(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      const orderObj = {
+        orderId: "PPM-" + Math.floor(100000 + Math.random() * 900000),
+        itemName: item.name,
+        seller: item.seller,
+        priceInr: item.priceInr,
+        pricePi: item.pricePi,
+        date: new Date().toLocaleString("hi-IN"),
+        status: "ऑर्डर कन्फर्म (Seller को भेज दिया गया)"
+      };
+
+      orders.unshift(orderObj);
+      saveData();
+      alert(`🎉 ऑर्डर सफल!\n\nप्रोडक्ट: ${item.name}\nराशि: ₹${item.priceInr} / π ${item.pricePi} Pi\nऑर्डर ID: ${orderObj.orderId}\n\nआप ऊपर 'मेरे ऑर्डर' बटन से लाइव स्टेटस देख सकते हैं।`);
+    }
+
+    function openOrdersModal() {
+      const list = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        list.innerHTML = "<p style='color:#6b7280; text-align:center; padding:20px;'>अभी तक कोई ऑर्डर नहीं किया गया है।</p>";
+      } else {
+        list.innerHTML = orders.map(o => `
+          <div class="order-item">
+            <strong>${o.itemName}</strong><br/>
+            <small>ऑर्डर ID: ${o.orderId} | तारीख: ${o.date}</small><br/>
+            <small>विक्रेता: ${o.seller} | भुगतान: ₹${o.priceInr} (π ${o.pricePi} Pi)</small><br/>
+            <span class="status-pill">🚚 ${o.status}</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("ordersModal").style.display = "flex";
+    }
+
+    // Initial render
+    saveData();
+    renderProducts();
+  </script>
 </body>
 </html>
 
